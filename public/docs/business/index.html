@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Business Documentation | WIRED AUV</title>
+<meta name="description" content="Technical documentation from the WIRED AUV business subteam at Texas A&amp;M.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#500000;--mar2:#7a2430;--rose:#c4687a;--blush:#f8ecec;--blush2:#f3fafb;--blue:#0f7c88;--navy:#073f47;--sky:#e1f5f6;--aqua:#5ec8d0;--ink:#2b1515;--muted:#6f5b5b;--line:rgba(80,0,0,.15);--d:"Fraunces",Georgia,serif;--b:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.7 var(--b);overflow-x:hidden}
+a{color:var(--mar)}
+:focus-visible{outline:3px solid var(--mar);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+h1,h2,h3{font-family:var(--d);color:var(--mar);margin:0;line-height:1.06;font-weight:500;letter-spacing:-.015em}
+h1{font-size:clamp(2.8rem,6.8vw,5.4rem);max-width:11ch}
+h2{font-size:clamp(2.1rem,4.4vw,3.2rem);max-width:17ch}
+h3{font-size:1.4rem}
+p{margin:0}.lede{font-size:1.25rem;color:var(--muted);margin-top:22px;max-width:33em}.intro{margin-top:16px;color:var(--muted);max-width:36em}
+section{padding:92px 0;position:relative}
+.alt{background:var(--blush2)}
+.alt::before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V20C180 0 360 0 540 16S900 38 1080 22 1320 4 1440 14V40Z' fill='%23f3fafb'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.eyebrow{display:inline-block;margin-bottom:18px;padding:5px 16px;border-radius:999px;background:var(--sky);color:var(--navy);font-size:.88rem;font-weight:700;letter-spacing:.02em}
+
+.bubbles{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.bubbles i{position:absolute;bottom:-80px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;pointer-events:auto;cursor:pointer;
+ background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.3) 30%,transparent 58%),radial-gradient(circle at 72% 78%,rgba(94,200,208,.4),transparent 55%);
+ border:1.5px solid rgba(15,124,136,.4);box-shadow:inset 0 0 8px rgba(255,255,255,.9),0 2px 6px rgba(7,63,71,.1);animation:rise var(--t) linear infinite;animation-delay:var(--dl)}
+.bubbles i.pop{transition:transform .35s,opacity .35s;transform:scale(1.8)!important;opacity:0}
+@keyframes rise{to{transform:translate(var(--dx,24px),-118vh)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.bubbles,.fishes{display:none}}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.brand{font:600 1.7rem/1 var(--d);color:var(--mar);text-decoration:none}
+.brand small{display:block;font:500 .75rem var(--b);color:var(--muted);margin-top:3px}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav>a,.dd-btn{color:var(--muted);text-decoration:none;font:500 .95rem var(--b);padding:8px 12px;border-radius:999px;background:none;border:0;cursor:pointer}
+nav>a:hover,.dd-btn:hover,.dd.open .dd-btn{color:var(--mar);background:var(--sky)}
+nav a[aria-current]{color:var(--mar);background:var(--sky);font-weight:700}
+.dd{position:relative}
+.dd-btn svg{width:10px;height:10px;margin-left:6px;transition:transform .2s}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-menu{display:none;position:absolute;top:100%;left:0;min-width:210px;margin-top:6px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(7,63,71,.2),inset 0 0 0 1px var(--line);z-index:60}
+.dd.open .dd-menu{display:block}
+@media (hover:hover) and (min-width:961px){.dd:hover .dd-menu{display:block}}
+.dd-menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.dd-menu a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--aqua));flex:none}
+.dd-menu a:hover,.dd-menu a[aria-current]{background:var(--sky);color:var(--mar)}
+.tg{display:none;background:#fff;border:1px solid var(--line);color:var(--mar);font-size:1.3rem;border-radius:12px;width:46px;height:46px}
+@media (max-width:960px){
+ .tg{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;padding:12px 24px 20px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}
+ .dd-btn{width:100%;text-align:left}
+ .dd-menu{position:static;box-shadow:none;margin:0 0 0 12px;padding:4px 0 4px 8px;border-left:3px solid var(--aqua);border-radius:0;min-width:0}
+}
+
+.act{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.b1{background:var(--mar);color:#fff;box-shadow:0 6px 16px rgba(80,0,0,.22)}.b1:hover{background:var(--mar2)}
+.b2{color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+
+.hero{padding:80px 0 100px;overflow:hidden}
+.hg{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.arch{position:relative;max-width:400px;margin:0 auto;width:100%}
+.photo{aspect-ratio:4/5;border-radius:999px 999px 28px 28px;background:linear-gradient(165deg,#073f47,#1aa0ad 55%,#9fe3e8);display:grid;place-items:center;color:rgba(255,255,255,.8);font:500 1rem var(--b);box-shadow:0 20px 50px rgba(7,63,71,.28)}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.4) 30%,transparent 60%),radial-gradient(circle at 72% 78%,rgba(94,200,208,.45),transparent 58%),rgba(255,255,255,.35);border:1.5px solid rgba(255,255,255,.7);box-shadow:inset 0 0 14px rgba(255,255,255,.8),0 6px 18px rgba(7,63,71,.18);animation:bob 7s ease-in-out infinite}
+.orb.a{width:100px;height:100px;right:-14px;top:14%}.orb.b{width:56px;height:56px;left:-10px;top:42%;animation-delay:-2.5s}
+.say{position:absolute;left:-18px;bottom:9%;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 18px;font:600 1rem var(--d);color:var(--mar);box-shadow:0 8px 24px rgba(80,0,0,.18);animation:bob 6s ease-in-out infinite;animation-delay:-1s}
+@media (max-width:860px){.hg{grid-template-columns:1fr}.arch{max-width:300px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.chips li{padding:9px 20px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:line-through;text-decoration-color:var(--blue);text-decoration-thickness:2px;color:var(--muted)}
+.nobody{margin-top:26px;font:600 clamp(1.5rem,3vw,2.1rem)/1.2 var(--d);color:var(--mar2)}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin-top:44px}
+.stat{width:190px;height:190px;border-radius:50%;display:grid;place-content:center;text-align:center;padding:22px;background:radial-gradient(circle at 30% 26%,#fff,rgba(255,255,255,.5) 40%,transparent 66%),var(--sky);box-shadow:inset 0 0 0 1.5px rgba(15,124,136,.25)}
+.stat b{font:600 3.2rem/1 var(--d);color:var(--mar)}
+.stat:nth-child(2) b{color:var(--blue)}.stat:nth-child(3) b{color:var(--navy)}
+.stat span{font-size:.9rem;color:var(--muted);margin-top:6px;line-height:1.35}
+
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:48px}
+.team{position:relative;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(80,0,0,.09),inset 0 0 0 1px var(--line)}
+.ph{border-radius:24px 24px 0 0;aspect-ratio:3/2;display:grid;place-items:center;font:600 4.5rem var(--d);color:rgba(255,255,255,.85);background:linear-gradient(140deg,var(--c1),var(--c2))}
+.bd{padding:22px 24px 26px}.bd p{margin-top:8px;color:var(--muted);font-size:1rem}
+.quip{position:absolute;top:-24px;right:-10px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:12px;font:600 .74rem/1.2 var(--d);color:var(--navy);z-index:3;background:radial-gradient(circle at 30% 26%,#fff,rgba(255,255,255,.55) 40%,transparent 68%),var(--sky);border:1.5px solid rgba(15,124,136,.3);box-shadow:inset 0 0 10px rgba(255,255,255,.9),0 8px 18px rgba(7,63,71,.16);animation:bob 6s ease-in-out infinite}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:40px}}
+.meet{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.meet li{padding:14px 20px;background:#fff;border-radius:16px;border-left:4px solid var(--mar);box-shadow:0 6px 18px rgba(80,0,0,.07)}
+.meet strong{display:block;font:600 1.25rem var(--d);color:var(--mar)}.meet span{color:var(--muted)}
+.vid{aspect-ratio:16/10;border-radius:24px;display:grid;place-items:center;background:linear-gradient(140deg,#073f47,#1aa0ad 60%,#9fe3e8);box-shadow:0 20px 50px rgba(7,63,71,.28)}
+.vid span{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(80,0,0,.3)}
+.vid span::after{content:"";margin-left:6px;border-left:24px solid var(--navy);border-top:14px solid transparent;border-bottom:14px solid transparent}
+
+.sponsors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.sponsor{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:18px;height:96px;padding:16px;font:600 1.05rem var(--d);color:var(--mar);text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:900px){.sponsors{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.sponsors{grid-template-columns:1fr 1fr}}
+
+footer{background:var(--mar);color:#fff;padding:64px 0 30px;position:relative;z-index:2;margin-top:70px}
+.wave{position:absolute;left:0;top:-59px;width:100%;height:60px;display:block}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;font-size:.98rem}
+footer h3{color:#fff;margin-bottom:10px}footer a{color:#fff}footer p{margin-bottom:8px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:.88rem}
+@media (max-width:640px){footer .g{grid-template-columns:1fr}.stat{width:160px;height:160px}.stat b{font-size:2.7rem}}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:50%}
+.sticker{position:absolute;right:-26px;bottom:-22px;width:150px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.28));z-index:4}
+@media (max-width:860px){.sticker{width:110px;right:-10px}}
+
+.fishes{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.fish{position:absolute;left:0;top:0;will-change:transform}
+.fish svg{display:block;width:var(--w);height:auto;overflow:visible;filter:drop-shadow(0 3px 5px rgba(7,63,71,.18))}
+.fish.boop svg{animation:boopy .6s ease}
+@keyframes boopy{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.4) rotate(-14deg)}60%{transform:scale(.88) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.heart{position:absolute;pointer-events:none;font:700 18px var(--b);color:var(--mar2);animation:floatup 1.4s ease-out forwards}
+.pop-b{position:absolute;pointer-events:none;border-radius:50%;border:1.5px solid rgba(15,124,136,.45);background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.2) 40%,rgba(94,200,208,.3));animation:floatup 1.2s ease-out forwards}
+@keyframes floatup{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--hx,0),-70px) scale(1.1);opacity:0}}
+.sparkle{position:absolute;color:var(--aqua);font-size:24px;line-height:1;animation:twk 3s ease-in-out infinite;z-index:3}
+.sparkle:nth-of-type(2){color:var(--rose);animation-delay:-1s}.sparkle:nth-of-type(3){color:var(--mar2);animation-delay:-2s}
+@keyframes twk{50%{opacity:.25;transform:scale(.6) rotate(25deg)}}
+.hint{margin-top:18px;font-size:.92rem;color:var(--muted)}
+.chips li:nth-child(odd){transform:rotate(-1.5deg)}.chips li:nth-child(even){transform:rotate(1.2deg)}
+.team{transition:transform .25s}.team:hover{transform:translateY(-6px) rotate(-.6deg)}
+.stat{animation:bob 7s ease-in-out infinite}.stat:nth-child(2){animation-delay:-2s}.stat:nth-child(3){animation-delay:-4s}
+.btn:active{transform:scale(.96)}
+img{max-width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:var(--mar);color:#fff;padding:10px 14px;z-index:100;border-radius:8px}.skip:focus{left:8px}
+.photo{overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{overflow:hidden}.ph:has(img){display:block}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.vid{border:0;padding:0;width:100%;cursor:pointer}
+.sponsor img{max-height:100%;width:auto;object-fit:contain}
+a.sponsor{text-decoration:none;transition:transform .2s}a.sponsor:hover{transform:translateY(-3px)}
+
+/* ---- Technical Documentation pages ---- */
+.doc-hero{padding:72px 0 40px}
+.doc-hero h1{max-width:14ch}
+.doc-hero .eyebrow{background:var(--sky)}
+.doc-hero .bar{width:84px;height:8px;border-radius:999px;background:var(--accent);margin-top:26px}
+.doc-layout{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
+@media (max-width:860px){.doc-layout{grid-template-columns:1fr;gap:24px}}
+.toc{position:sticky;top:96px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.toc b{display:block;font:600 1rem var(--d);color:var(--mar);margin-bottom:8px}
+.toc a{display:block;padding:5px 0;color:var(--muted);text-decoration:none;font-size:.95rem}
+.toc a:hover{color:var(--mar)}
+@media (max-width:860px){.toc{position:static}}
+.doc{background:#fff;border-radius:24px;padding:36px 40px 44px;box-shadow:0 10px 30px rgba(80,0,0,.08),inset 0 0 0 1px var(--line);min-width:0}
+@media (max-width:640px){.doc{padding:26px 22px 32px}}
+.doc>*+*{margin-top:16px}
+.doc h2{font-size:clamp(1.6rem,3vw,2.1rem);max-width:none;margin-top:44px;padding-top:4px;scroll-margin-top:90px}
+.doc h2:first-child{margin-top:0}
+.doc h3{margin-top:28px}
+.doc ul,.doc ol{padding-left:1.3em}.doc li+li{margin-top:6px}
+.doc img{border-radius:16px;display:block}
+.doc figure{margin:24px 0 0}.doc figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+.doc code{background:var(--sky);color:var(--navy);padding:2px 6px;border-radius:6px;font-size:.92em}
+.doc pre{background:var(--navy);color:#e1f5f6;padding:18px 20px;border-radius:14px;overflow-x:auto;font-size:.9rem;line-height:1.55}
+.doc pre code{background:none;color:inherit;padding:0}
+.doc table{border-collapse:collapse;width:100%;font-size:.95rem}
+.doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.doc th{color:var(--mar)}
+.table-scroll{overflow-x:auto}
+.note{background:var(--blush);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;color:var(--ink)}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.file{display:block;padding:16px 18px;border-radius:16px;background:var(--blush2);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:transform .2s}
+.file:hover{transform:translateY(-3px)}
+.file strong{display:block;font:600 1.1rem var(--d);color:var(--mar)}
+.file span{font-size:.9rem;color:var(--muted)}
+.updated{margin-top:36px!important;font-size:.9rem;color:var(--muted)}
+.doc-other{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.doc-other a{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.doc-other a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.doc-other a:hover{color:var(--mar);background:var(--sky)}
+.toc{max-height:calc(100vh - 120px);overflow:auto}
+.doc h4{font:700 1.02rem/1.3 var(--b);color:var(--ink);margin-top:18px}
+.doc .src{font-size:.9rem;color:var(--muted)}
+.doc figure a{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line);cursor:zoom-in}
+.doc figure img{width:100%;height:auto;border-radius:0}
+.doc figure.narrow{max-width:420px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;align-items:start;margin-top:20px}
+.figs figure{margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px;align-items:start;margin-top:16px}
+.cols>figure{margin-top:0}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.specs div{background:var(--blush2);border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.specs b{display:block;font:600 1.3rem/1.2 var(--d);color:var(--mar)}
+.specs span{font-size:.86rem;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.steps{counter-reset:st;list-style:none;padding:0!important}
+.steps li{counter-increment:st;position:relative;padding-left:44px;min-height:32px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--sky);color:var(--navy);white-space:nowrap}
+.pill.done{background:#dff3e4;color:#1d5b2c}.pill.no{background:#ffe1e7;color:#7a2430}
+.doc td{vertical-align:top}
+.credits{font-size:.95rem;color:var(--muted)}
+:root{--accent:#c4687a}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fish" viewBox="0 0 64 40"><path d="M48 20L63 7Q59 20 63 33Z" fill="var(--f2,#7a2430)"/><path d="M24 7Q31 -2 40 8Z" fill="var(--f2,#7a2430)" opacity=".9"/><ellipse cx="29" cy="20" rx="22" ry="15" fill="var(--f1,#5ec8d0)"/><path d="M36 8Q42 20 36 32" fill="none" stroke="var(--f2,#7a2430)" stroke-width="3" stroke-linecap="round" opacity=".35"/><circle cx="17" cy="17" r="4.6" fill="#fff"/><circle cx="16.2" cy="17.4" r="2.5" fill="#1b1b1b"/><circle cx="15.4" cy="16.4" r=".9" fill="#fff"/><circle cx="20" cy="25.5" r="3" fill="#ff8aa0" opacity=".55"/><path d="M11.5 23q3 3 6 0" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/></symbol></svg>
+<div class="fishes" id="fishes" aria-hidden="true"></div>
+<div class="bubbles" aria-hidden="true">
+<i style="--s:14px;--x:5%;--t:19s;--dl:0s"></i><i style="--s:8px;--x:13%;--t:15s;--dl:4s;--dx:-30px"></i><i style="--s:26px;--x:22%;--t:25s;--dl:9s"></i><i style="--s:10px;--x:34%;--t:17s;--dl:2s;--dx:40px"></i><i style="--s:18px;--x:47%;--t:21s;--dl:7s;--dx:-20px"></i><i style="--s:7px;--x:58%;--t:14s;--dl:11s"></i><i style="--s:30px;--x:70%;--t:27s;--dl:3s;--dx:30px"></i><i style="--s:11px;--x:81%;--t:18s;--dl:8s"></i><i style="--s:16px;--x:90%;--t:22s;--dl:1s;--dx:-40px"></i><i style="--s:22px;--x:64%;--t:23s;--dl:15s;--dx:-30px"></i>
+</div>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/images/logo.svg" alt="" width="42" height="42"><span>WIRED AUV<small>Texas A&amp;M</small></span></a>
+<button class="tg" type="button" aria-expanded="false" aria-controls="nv" aria-label="Open menu">☰</button>
+<nav id="nv" aria-label="Main">
+<a href="/">Home</a><a href="/vehicles/">Vehicles</a><a href="/team/">Team</a><a href="/gallery/">Gallery</a><a href="/achievements/">Achievements</a>
+<div class="dd">
+<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-menu">Technical Documentation<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dd-menu" id="dd-menu">
+<a href="/docs/systems/" style="--c:#073f47">Systems Engineering</a>
+<a href="/docs/mechanical/" style="--c:#7a2430">Mechanical</a>
+<a href="/docs/electrical/" style="--c:#0f7c88">Electrical</a>
+<a href="/docs/programming/" style="--c:#5ec8d0">Programming</a>
+<a href="/docs/business/" style="--c:#c4687a" aria-current="page">Business</a>
+</div>
+</div>
+<a href="/sponsors/">Sponsors</a><a href="/contact/">Contact</a>
+</nav>
+</div></header>
+
+<main id="content">
+<section class="doc-hero">
+<div class="wrap">
+<span class="eyebrow">Technical Documentation</span>
+<h1>Business</h1>
+<p class="lede">Sponsorship, budget, outreach, and the story behind the robot.</p>
+<div class="bar" aria-hidden="true"></div>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap doc-layout">
+<aside class="toc" aria-label="On this page"><b>On this page</b><div id="toc"></div></aside>
+
+<article class="doc">
+<!-- ================================================================
+  ✏️  EDITABLE SECTION — Business documentation
+  Edit anything between this comment and the "END EDITABLE SECTION"
+  comment below. The "On this page" menu builds itself from every <h2>.
+
+  Building blocks you can copy:
+    <h2>Section title</h2>              new section (shows in the menu)
+    <h3>Sub-heading</h3>
+    <p>Paragraph text.</p>
+    <ul><li>Bullet</li></ul>
+    <p class="note">Highlighted tip or warning.</p>
+    <figure><img src="/assets/images/your-photo.jpg" alt="Describe it">
+      <figcaption>Caption</figcaption></figure>
+    <pre><code>code or commands</code></pre>
+    <div class="table-scroll"><table>
+      <tr><th>Part</th><th>Spec</th></tr>
+      <tr><td>Thruster</td><td>T200</td></tr></table></div>
+    <div class="files">
+      <a class="file" href="LINK"><strong>Title</strong><span>What it is</span></a>
+    </div>
+
+  Put images in /assets/images/ and PDFs anywhere under /public
+  (e.g. /docs/business/report.pdf), then link to them.
+================================================================= -->
+
+<p class="src">From the Preliminary Design Review (PDR), November 15, 2026.</p>
+
+<h2>Overview</h2>
+<div class="cols">
+<div>
+<h4>What the subteam owns</h4><ul>
+<li>Writing and submitting grant applications</li>
+<li>Sponsor communication and partnerships</li>
+<li>Fundraisers and outreach events</li>
+<li>Team finances and budget allocations</li>
+<li>Community and team engagement</li>
+</ul>
+<h4>Goals</h4><ul>
+<li>Shorten the time it takes to get funds</li>
+<li>Maximize secured funding</li>
+<li>Communicate better, inside the organization and out</li>
+</ul>
+</div>
+<figure class="narrow"><a href="/assets/images/docs/business/s118-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s118-0.jpg" width="585" height="585" alt="Good Bull Fund flyer" loading="lazy" decoding="async"></a><figcaption>Good Bull Fund flyer: up to $5,000 for student-led activities.</figcaption></figure>
+</div>
+
+<h2>How our funding works</h2>
+<figure><a href="/assets/images/docs/business/r119.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/r119.jpg" width="1600" height="600" alt="Funding structure diagram" loading="lazy" decoding="async"></a><figcaption>Where WIRED AUV sits among the Texas A&amp;M robotics organizations that share funding.</figcaption></figure>
+
+<h2>Budget</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Category</th><th>Item</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Competition robot</td><td>Frame and mechanical hull</td><td>$1,000</td></tr>
+<tr><td></td><td>Electronics and processing</td><td>$1,200</td></tr>
+<tr><td></td><td>Navigation and sensors</td><td>$2,000</td></tr>
+<tr><td></td><td>Propulsion and actuation</td><td>$1,100</td></tr>
+<tr><td></td><td>Power systems (LiPo and distribution)</td><td>$500</td></tr>
+<tr><td>Other</td><td>Prototyping, software and testing</td><td>$200</td></tr>
+<tr><td>Travel</td><td>Transportation and lodging</td><td>$12,000</td></tr>
+<tr><td>Contingency</td><td>Operating reserve</td><td>$500</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>$17,500</strong></td></tr>
+</tbody>
+</table></div>
+
+<h2>Fundraising plan</h2>
+<h3>Grants</h3>
+<ul>
+<li>Find and apply to 10–20 grants, including Good Bull Funding and newly found university, engineering and robotics grants.</li>
+<li>Keep a grant tracker for deadlines, eligibility, application progress and decisions.</li>
+<li><strong>Target:</strong> $7K–$10K in grant funding.</li>
+</ul>
+<h3>Sponsorship</h3>
+<div class="cols">
+<div>
+<ul>
+<li>A tiered sponsorship packet, from 12th Man to Maroon, with clear contribution amounts and benefits.</li>
+<li>Reach out to local businesses, engineering firms and corporate partners for funding and in-kind donations.</li>
+<li>Sponsor benefits include logo placement, social media shoutouts, event recognition, and the chance to meet student engineers.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead><tr><th>Tier</th><th>Contribution</th></tr></thead>
+<tbody>
+<tr><td>Bronze</td><td>$100–$499</td></tr>
+<tr><td>Silver</td><td>$500–$999</td></tr>
+<tr><td>Gold</td><td>$1,000–$2,999</td></tr>
+<tr><td>Platinum</td><td>$3,000+</td></tr>
+</tbody>
+</table></div>
+</div>
+<figure class="narrow"><a href="/assets/images/docs/business/s122-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s122-0.jpg" width="1011" height="1152" alt="Sponsorship tier benefits table" loading="lazy" decoding="async"></a><figcaption>Sponsorship tiers and benefits.</figcaption></figure>
+</div>
+<h3>Fundraiser results</h3>
+<div class="specs"><div><b>Oct 10 &amp; Nov 6</b><span>Aggie Park, 10 AM – 1 PM</span></div><div><b>$523 + $734</b><span>Raised at each event</span></div><div><b>$1,257</b><span>Total net revenue</span></div></div>
+
+<h2>Engagement</h2>
+<h3>Instagram and STEM outreach</h3>
+<p>The social media team posts weekly about AUV development, members, milestones and events, and designs promotional flyers, event graphics and recruiting materials. With the Society of Women Engineers at Texas A&amp;M, we run AUV demos and booths at STEMFest and the High School Conference (HSC) to make STEM and robotics more accessible to the next generation.</p>
+<div class="figs">
+<figure><a href="/assets/images/docs/business/s125-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s125-0.jpg" width="1104" height="1050" alt="WIRED AUV on Instagram" loading="lazy" decoding="async"></a><figcaption>WIRED AUV on Instagram.</figcaption></figure>
+<figure><a href="/assets/images/docs/business/s125-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s125-1.jpg" width="738" height="417" alt="SWE STEMFest" loading="lazy" decoding="async"></a><figcaption>SWE STEMFest.</figcaption></figure>
+<figure><a href="/assets/images/docs/business/s125-2.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s125-2.jpg" width="738" height="603" alt="SWE High School Conference" loading="lazy" decoding="async"></a><figcaption>SWE High School Conference.</figcaption></figure>
+</div>
+<h3>LinkedIn, website and newsletters</h3>
+<ul>
+<li><strong>LinkedIn:</strong> build a presence to connect with industry professionals, alumni and potential sponsors.</li>
+<li><strong>Website:</strong> better navigation, accessibility and visuals; sections for vehicle specs, technical development, sponsors and competition progress; a record of engineering milestones; and meeting RoboSub’s documentation requirements.</li>
+<li><strong>Newsletters:</strong> monthly updates on progress and events for sponsors, alumni, faculty and members, highlighting work across every subteam.</li>
+</ul>
+<div class="figs">
+<figure><a href="/assets/images/docs/business/s126-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s126-0.jpg" width="996" height="1221" alt="LinkedIn page" loading="lazy" decoding="async"></a><figcaption>LinkedIn page.</figcaption></figure>
+<figure><a href="/assets/images/docs/business/s127-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s127-1.jpg" width="864" height="501" alt="Website redesign" loading="lazy" decoding="async"></a><figcaption>Website redesign.</figcaption></figure>
+<figure><a href="/assets/images/docs/business/s128-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s128-0.jpg" width="792" height="1317" alt="October newsletter" loading="lazy" decoding="async"></a><figcaption>October newsletter.</figcaption></figure>
+</div>
+<h3>Demos and events</h3>
+<ul>
+<li>Invite sponsors, industry and university partners to AUV demonstrations.</li>
+<li>Attend engineering conferences, networking events and industry showcases.</li>
+<li>Sponsorship materials that highlight technical accomplishments and ways to collaborate.</li>
+</ul>
+<div class="figs">
+<figure><a href="/assets/images/docs/business/s129-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s129-0.jpg" width="672" height="615" alt="Vehicle demo" loading="lazy" decoding="async"></a><figcaption>Vehicle demo.</figcaption></figure>
+<figure><a href="/assets/images/docs/business/s129-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s129-1.jpg" width="741" height="615" alt="The vehicle in the water" loading="lazy" decoding="async"></a><figcaption>The vehicle in the water.</figcaption></figure>
+</div>
+
+<h2>Competition deliverables</h2>
+<div class="cols">
+<div><div class="table-scroll"><table>
+<thead><tr><th>Deliverable</th><th>What it includes</th></tr></thead>
+<tbody>
+<tr><td>Website</td><td>Public team portfolio: current team details, subteam overviews, vehicle photos and test summaries, sponsors. Judged on accessibility, quality and functionality.</td></tr>
+<tr><td>Video</td><td>Shows autonomous navigation and task execution. Follows RoboSub’s rules while showing off the team creatively, with member interviews, robot demos and technical explanations.</td></tr>
+<tr><td>Technical Design Report</td><td>Mechanical, electrical and software design, the team’s design principles and competition priorities, and the reasoning behind which tasks we attempt. Two-column format covering competition, design and testing strategy.</td></tr>
+</tbody>
+</table></div></div>
+<figure class="narrow"><a href="/assets/images/docs/business/s131-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/business/s131-0.jpg" width="735" height="1086" alt="RoboSub logo over the pool" loading="lazy" decoding="async"></a><figcaption>RoboSub.</figcaption></figure>
+</div>
+
+<h2>Thank you</h2>
+<p><strong>Sponsors:</strong> Williams, Phillips 66, Chevron, L3Harris, TC Energy, Caterpillar, Zachry Corp.</p>
+<p><strong>Mentors:</strong> Dr. Fletcher, Dr. Cordes, Dr. Susindar, Douglas Burnett, Dr. Girimaji.</p>
+
+<h2>Contributors</h2>
+<p class="credits">Asmita Subash, Jordin Royster, Ella Wei, Beatrice Roh, Anita Kumar, Mathew Bost, Anika Sharma, Asmitha Balamurugan, Yenneysi Tax</p>
+
+<p class="updated">Last updated: <time datetime="2026-11">November 2026</time>, after the Preliminary Design Review</p>
+
+<!-- ======================= END EDITABLE SECTION ======================= -->
+</article>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>More documentation</h2>
+<div class="doc-other"><a href="/docs/systems/" style="--c:#073f47">Systems Engineering</a><a href="/docs/mechanical/" style="--c:#7a2430">Mechanical</a><a href="/docs/electrical/" style="--c:#0f7c88">Electrical</a><a href="/docs/programming/" style="--c:#5ec8d0">Programming</a></div>
+</div>
+</section>
+</main>
+
+<footer><svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V32C240 2 480 4 720 28S1200 56 1440 18V60Z" fill="#500000"/></svg><div class="wrap">
+<div class="g">
+<div><h3>WIRED AUV</h3><p>Women in Robotics, Engineering &amp; Development<br>Texas A&amp;M University, College Station, TX</p><p><a href="mailto:reaf.tamu@gmail.com">reaf.tamu@gmail.com</a></p></div>
+<div><h3>Explore</h3><p><a href="/vehicles/">Vehicles</a><br><a href="/team/">Meet the team</a><br><a href="/achievements/">Achievements</a><br><a href="/sponsors/">Sponsors</a></p></div>
+<div><h3>Follow</h3><p><a href="https://www.instagram.com/wired.auv/" target="_blank" rel="noreferrer">Instagram</a><br><a href="https://www.facebook.com/WEREAFTAMU/" target="_blank" rel="noreferrer">Facebook</a><br><a href="https://robosub.org/" target="_blank" rel="noreferrer">RoboSub</a></p></div>
+</div>
+<div class="legal">© 2026 TAMU WIRED AUV. Formerly REAF / WE REAF.</div>
+</div></footer>
+
+<script>
+(function(){
+var t=document.querySelector('.tg'),n=document.getElementById('nv');
+t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu')});
+var dd=document.querySelector('.dd'),db=dd.querySelector('.dd-btn');
+function setDD(o){dd.classList.toggle('open',o);db.setAttribute('aria-expanded',o)}
+db.addEventListener('click',function(e){e.stopPropagation();setDD(!dd.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!dd.contains(e.target))setDD(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){setDD(false);db.focus()}});
+document.querySelectorAll('.bubbles i').forEach(function(b){b.addEventListener('pointerenter',function(){b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},900)})});
+})();
+(function(){
+var layer=document.getElementById('fishes');
+if(!layer||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var cfg=[{w:54,a:'#5ec8d0',b:'#7a2430'},{w:40,a:'#ffc9d3',b:'#5ec8d0'},{w:34,a:'#7a2430',b:'#ffc9d3'},{w:58,a:'#9fe3e8',b:'#500000'},{w:30,a:'#ffb3c1',b:'#0f7c88'},{w:46,a:'#5ec8d0',b:'#ffc9d3'},{w:36,a:'#c4687a',b:'#9fe3e8'}];
+var W=innerWidth,H=innerHeight,mx=-999,my=-999;
+function rY(){return 70+Math.random()*Math.max(100,H-170)}
+var F=cfg.map(function(c,i){
+  var el=document.createElement('div');el.className='fish';
+  el.style.setProperty('--w',c.w+'px');el.style.setProperty('--f1',c.a);el.style.setProperty('--f2',c.b);
+  el.innerHTML='<svg viewBox="0 0 64 40" aria-hidden="true"><use href="#fish"/></svg>';
+  layer.appendChild(el);
+  return {el:el,w:c.w,x:Math.random()*W,by:rY(),dir:i%2?1:-1,sp:.35+Math.random()*.5,ph:Math.random()*6,fr:.6+Math.random()*.8,am:10+Math.random()*18,fx:0,fy:0,dash:0,face:i%2?-1:1,y:0};
+});
+addEventListener('resize',function(){W=innerWidth;H=innerHeight});
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerup',function(e){if(e.pointerType==='touch'){mx=-999;my=-999}});
+function burst(x,y){
+  for(var i=0;i<3;i++){var h=document.createElement('span');h.className='heart';h.textContent='\u2665';h.style.left=(x+(Math.random()*30-15))+'px';h.style.top=y+'px';h.style.setProperty('--hx',(Math.random()*40-20)+'px');layer.appendChild(h);setTimeout(function(n){return function(){n.remove()}}(h),1500)}
+  for(var j=0;j<4;j++){var b=document.createElement('span');b.className='pop-b';var s=6+Math.random()*10;b.style.width=b.style.height=s+'px';b.style.left=(x+(Math.random()*40-20))+'px';b.style.top=(y-6)+'px';b.style.setProperty('--hx',(Math.random()*30-15)+'px');layer.appendChild(b);setTimeout(function(n){return function(){n.remove()}}(b),1300)}
+}
+addEventListener('pointerdown',function(e){
+  F.forEach(function(f){
+    var cx=f.x+f.w/2,cy=f.y+f.w*.31;
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<f.w*.8+14){
+      f.el.classList.remove('boop');void f.el.offsetWidth;f.el.classList.add('boop');
+      burst(cx,cy);f.dash=5;
+    }
+  });
+});
+function tick(t){
+  if(!document.hidden){
+    F.forEach(function(f){
+      var y=f.by+Math.sin(t/1000*f.fr+f.ph)*f.am;
+      var dx=(f.x+f.w/2)-mx,dy=(y+f.w*.31)-my,d=Math.hypot(dx,dy);
+      if(d<170){var k=(170-d)/170*1.5;f.fx+=dx/(d||1)*k;f.fy+=dy/(d||1)*k*.6}
+      f.fx*=.94;f.fy*=.94;f.dash*=.95;
+      var mv=f.dir*(f.sp+f.dash)+f.fx;
+      f.x+=mv;f.by=Math.max(50,Math.min(H-70,f.by+f.fy));
+      if(Math.abs(mv)>.2)f.face=mv>0?-1:1;
+      if(f.x>W+90){f.x=-f.w-70;f.by=rY()}else if(f.x<-f.w-90){f.x=W+70;f.by=rY()}
+      f.y=y;
+      f.el.style.transform='translate('+f.x+'px,'+y+'px) scaleX('+f.face+')';
+    });
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+
+(function(){
+var doc=document.querySelector('.doc'),toc=document.getElementById('toc');
+if(!doc||!toc)return;
+var used={};
+doc.querySelectorAll('h2').forEach(function(h){
+  if(!h.id){var s=h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';var id=s,i=2;while(used[id]||document.getElementById(id))id=s+'-'+i++;h.id=id}
+  used[h.id]=1;
+  var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;toc.appendChild(a);
+});
+if(!toc.querySelector('a'))toc.parentNode.hidden=true;
+})();
+</script>
+</body>
+</html>

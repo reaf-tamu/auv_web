@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Mechanical Documentation | WIRED AUV</title>
+<meta name="description" content="Technical documentation from the WIRED AUV mechanical subteam at Texas A&amp;M.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#500000;--mar2:#7a2430;--rose:#c4687a;--blush:#f8ecec;--blush2:#f3fafb;--blue:#0f7c88;--navy:#073f47;--sky:#e1f5f6;--aqua:#5ec8d0;--ink:#2b1515;--muted:#6f5b5b;--line:rgba(80,0,0,.15);--d:"Fraunces",Georgia,serif;--b:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.7 var(--b);overflow-x:hidden}
+a{color:var(--mar)}
+:focus-visible{outline:3px solid var(--mar);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+h1,h2,h3{font-family:var(--d);color:var(--mar);margin:0;line-height:1.06;font-weight:500;letter-spacing:-.015em}
+h1{font-size:clamp(2.8rem,6.8vw,5.4rem);max-width:11ch}
+h2{font-size:clamp(2.1rem,4.4vw,3.2rem);max-width:17ch}
+h3{font-size:1.4rem}
+p{margin:0}.lede{font-size:1.25rem;color:var(--muted);margin-top:22px;max-width:33em}.intro{margin-top:16px;color:var(--muted);max-width:36em}
+section{padding:92px 0;position:relative}
+.alt{background:var(--blush2)}
+.alt::before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V20C180 0 360 0 540 16S900 38 1080 22 1320 4 1440 14V40Z' fill='%23f3fafb'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.eyebrow{display:inline-block;margin-bottom:18px;padding:5px 16px;border-radius:999px;background:var(--sky);color:var(--navy);font-size:.88rem;font-weight:700;letter-spacing:.02em}
+
+.bubbles{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.bubbles i{position:absolute;bottom:-80px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;pointer-events:auto;cursor:pointer;
+ background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.3) 30%,transparent 58%),radial-gradient(circle at 72% 78%,rgba(94,200,208,.4),transparent 55%);
+ border:1.5px solid rgba(15,124,136,.4);box-shadow:inset 0 0 8px rgba(255,255,255,.9),0 2px 6px rgba(7,63,71,.1);animation:rise var(--t) linear infinite;animation-delay:var(--dl)}
+.bubbles i.pop{transition:transform .35s,opacity .35s;transform:scale(1.8)!important;opacity:0}
+@keyframes rise{to{transform:translate(var(--dx,24px),-118vh)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.bubbles,.fishes{display:none}}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.brand{font:600 1.7rem/1 var(--d);color:var(--mar);text-decoration:none}
+.brand small{display:block;font:500 .75rem var(--b);color:var(--muted);margin-top:3px}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav>a,.dd-btn{color:var(--muted);text-decoration:none;font:500 .95rem var(--b);padding:8px 12px;border-radius:999px;background:none;border:0;cursor:pointer}
+nav>a:hover,.dd-btn:hover,.dd.open .dd-btn{color:var(--mar);background:var(--sky)}
+nav a[aria-current]{color:var(--mar);background:var(--sky);font-weight:700}
+.dd{position:relative}
+.dd-btn svg{width:10px;height:10px;margin-left:6px;transition:transform .2s}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-menu{display:none;position:absolute;top:100%;left:0;min-width:210px;margin-top:6px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(7,63,71,.2),inset 0 0 0 1px var(--line);z-index:60}
+.dd.open .dd-menu{display:block}
+@media (hover:hover) and (min-width:961px){.dd:hover .dd-menu{display:block}}
+.dd-menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.dd-menu a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--aqua));flex:none}
+.dd-menu a:hover,.dd-menu a[aria-current]{background:var(--sky);color:var(--mar)}
+.tg{display:none;background:#fff;border:1px solid var(--line);color:var(--mar);font-size:1.3rem;border-radius:12px;width:46px;height:46px}
+@media (max-width:960px){
+ .tg{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;padding:12px 24px 20px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}
+ .dd-btn{width:100%;text-align:left}
+ .dd-menu{position:static;box-shadow:none;margin:0 0 0 12px;padding:4px 0 4px 8px;border-left:3px solid var(--aqua);border-radius:0;min-width:0}
+}
+
+.act{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.b1{background:var(--mar);color:#fff;box-shadow:0 6px 16px rgba(80,0,0,.22)}.b1:hover{background:var(--mar2)}
+.b2{color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+
+.hero{padding:80px 0 100px;overflow:hidden}
+.hg{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.arch{position:relative;max-width:400px;margin:0 auto;width:100%}
+.photo{aspect-ratio:4/5;border-radius:999px 999px 28px 28px;background:linear-gradient(165deg,#073f47,#1aa0ad 55%,#9fe3e8);display:grid;place-items:center;color:rgba(255,255,255,.8);font:500 1rem var(--b);box-shadow:0 20px 50px rgba(7,63,71,.28)}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.4) 30%,transparent 60%),radial-gradient(circle at 72% 78%,rgba(94,200,208,.45),transparent 58%),rgba(255,255,255,.35);border:1.5px solid rgba(255,255,255,.7);box-shadow:inset 0 0 14px rgba(255,255,255,.8),0 6px 18px rgba(7,63,71,.18);animation:bob 7s ease-in-out infinite}
+.orb.a{width:100px;height:100px;right:-14px;top:14%}.orb.b{width:56px;height:56px;left:-10px;top:42%;animation-delay:-2.5s}
+.say{position:absolute;left:-18px;bottom:9%;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 18px;font:600 1rem var(--d);color:var(--mar);box-shadow:0 8px 24px rgba(80,0,0,.18);animation:bob 6s ease-in-out infinite;animation-delay:-1s}
+@media (max-width:860px){.hg{grid-template-columns:1fr}.arch{max-width:300px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.chips li{padding:9px 20px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:line-through;text-decoration-color:var(--blue);text-decoration-thickness:2px;color:var(--muted)}
+.nobody{margin-top:26px;font:600 clamp(1.5rem,3vw,2.1rem)/1.2 var(--d);color:var(--mar2)}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin-top:44px}
+.stat{width:190px;height:190px;border-radius:50%;display:grid;place-content:center;text-align:center;padding:22px;background:radial-gradient(circle at 30% 26%,#fff,rgba(255,255,255,.5) 40%,transparent 66%),var(--sky);box-shadow:inset 0 0 0 1.5px rgba(15,124,136,.25)}
+.stat b{font:600 3.2rem/1 var(--d);color:var(--mar)}
+.stat:nth-child(2) b{color:var(--blue)}.stat:nth-child(3) b{color:var(--navy)}
+.stat span{font-size:.9rem;color:var(--muted);margin-top:6px;line-height:1.35}
+
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:48px}
+.team{position:relative;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(80,0,0,.09),inset 0 0 0 1px var(--line)}
+.ph{border-radius:24px 24px 0 0;aspect-ratio:3/2;display:grid;place-items:center;font:600 4.5rem var(--d);color:rgba(255,255,255,.85);background:linear-gradient(140deg,var(--c1),var(--c2))}
+.bd{padding:22px 24px 26px}.bd p{margin-top:8px;color:var(--muted);font-size:1rem}
+.quip{position:absolute;top:-24px;right:-10px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:12px;font:600 .74rem/1.2 var(--d);color:var(--navy);z-index:3;background:radial-gradient(circle at 30% 26%,#fff,rgba(255,255,255,.55) 40%,transparent 68%),var(--sky);border:1.5px solid rgba(15,124,136,.3);box-shadow:inset 0 0 10px rgba(255,255,255,.9),0 8px 18px rgba(7,63,71,.16);animation:bob 6s ease-in-out infinite}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:40px}}
+.meet{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.meet li{padding:14px 20px;background:#fff;border-radius:16px;border-left:4px solid var(--mar);box-shadow:0 6px 18px rgba(80,0,0,.07)}
+.meet strong{display:block;font:600 1.25rem var(--d);color:var(--mar)}.meet span{color:var(--muted)}
+.vid{aspect-ratio:16/10;border-radius:24px;display:grid;place-items:center;background:linear-gradient(140deg,#073f47,#1aa0ad 60%,#9fe3e8);box-shadow:0 20px 50px rgba(7,63,71,.28)}
+.vid span{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(80,0,0,.3)}
+.vid span::after{content:"";margin-left:6px;border-left:24px solid var(--navy);border-top:14px solid transparent;border-bottom:14px solid transparent}
+
+.sponsors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.sponsor{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:18px;height:96px;padding:16px;font:600 1.05rem var(--d);color:var(--mar);text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:900px){.sponsors{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.sponsors{grid-template-columns:1fr 1fr}}
+
+footer{background:var(--mar);color:#fff;padding:64px 0 30px;position:relative;z-index:2;margin-top:70px}
+.wave{position:absolute;left:0;top:-59px;width:100%;height:60px;display:block}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;font-size:.98rem}
+footer h3{color:#fff;margin-bottom:10px}footer a{color:#fff}footer p{margin-bottom:8px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:.88rem}
+@media (max-width:640px){footer .g{grid-template-columns:1fr}.stat{width:160px;height:160px}.stat b{font-size:2.7rem}}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:50%}
+.sticker{position:absolute;right:-26px;bottom:-22px;width:150px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.28));z-index:4}
+@media (max-width:860px){.sticker{width:110px;right:-10px}}
+
+.fishes{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.fish{position:absolute;left:0;top:0;will-change:transform}
+.fish svg{display:block;width:var(--w);height:auto;overflow:visible;filter:drop-shadow(0 3px 5px rgba(7,63,71,.18))}
+.fish.boop svg{animation:boopy .6s ease}
+@keyframes boopy{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.4) rotate(-14deg)}60%{transform:scale(.88) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.heart{position:absolute;pointer-events:none;font:700 18px var(--b);color:var(--mar2);animation:floatup 1.4s ease-out forwards}
+.pop-b{position:absolute;pointer-events:none;border-radius:50%;border:1.5px solid rgba(15,124,136,.45);background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.2) 40%,rgba(94,200,208,.3));animation:floatup 1.2s ease-out forwards}
+@keyframes floatup{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--hx,0),-70px) scale(1.1);opacity:0}}
+.sparkle{position:absolute;color:var(--aqua);font-size:24px;line-height:1;animation:twk 3s ease-in-out infinite;z-index:3}
+.sparkle:nth-of-type(2){color:var(--rose);animation-delay:-1s}.sparkle:nth-of-type(3){color:var(--mar2);animation-delay:-2s}
+@keyframes twk{50%{opacity:.25;transform:scale(.6) rotate(25deg)}}
+.hint{margin-top:18px;font-size:.92rem;color:var(--muted)}
+.chips li:nth-child(odd){transform:rotate(-1.5deg)}.chips li:nth-child(even){transform:rotate(1.2deg)}
+.team{transition:transform .25s}.team:hover{transform:translateY(-6px) rotate(-.6deg)}
+.stat{animation:bob 7s ease-in-out infinite}.stat:nth-child(2){animation-delay:-2s}.stat:nth-child(3){animation-delay:-4s}
+.btn:active{transform:scale(.96)}
+img{max-width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:var(--mar);color:#fff;padding:10px 14px;z-index:100;border-radius:8px}.skip:focus{left:8px}
+.photo{overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{overflow:hidden}.ph:has(img){display:block}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.vid{border:0;padding:0;width:100%;cursor:pointer}
+.sponsor img{max-height:100%;width:auto;object-fit:contain}
+a.sponsor{text-decoration:none;transition:transform .2s}a.sponsor:hover{transform:translateY(-3px)}
+
+/* ---- Technical Documentation pages ---- */
+.doc-hero{padding:72px 0 40px}
+.doc-hero h1{max-width:14ch}
+.doc-hero .eyebrow{background:var(--sky)}
+.doc-hero .bar{width:84px;height:8px;border-radius:999px;background:var(--accent);margin-top:26px}
+.doc-layout{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
+@media (max-width:860px){.doc-layout{grid-template-columns:1fr;gap:24px}}
+.toc{position:sticky;top:96px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.toc b{display:block;font:600 1rem var(--d);color:var(--mar);margin-bottom:8px}
+.toc a{display:block;padding:5px 0;color:var(--muted);text-decoration:none;font-size:.95rem}
+.toc a:hover{color:var(--mar)}
+@media (max-width:860px){.toc{position:static}}
+.doc{background:#fff;border-radius:24px;padding:36px 40px 44px;box-shadow:0 10px 30px rgba(80,0,0,.08),inset 0 0 0 1px var(--line);min-width:0}
+@media (max-width:640px){.doc{padding:26px 22px 32px}}
+.doc>*+*{margin-top:16px}
+.doc h2{font-size:clamp(1.6rem,3vw,2.1rem);max-width:none;margin-top:44px;padding-top:4px;scroll-margin-top:90px}
+.doc h2:first-child{margin-top:0}
+.doc h3{margin-top:28px}
+.doc ul,.doc ol{padding-left:1.3em}.doc li+li{margin-top:6px}
+.doc img{border-radius:16px;display:block}
+.doc figure{margin:24px 0 0}.doc figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+.doc code{background:var(--sky);color:var(--navy);padding:2px 6px;border-radius:6px;font-size:.92em}
+.doc pre{background:var(--navy);color:#e1f5f6;padding:18px 20px;border-radius:14px;overflow-x:auto;font-size:.9rem;line-height:1.55}
+.doc pre code{background:none;color:inherit;padding:0}
+.doc table{border-collapse:collapse;width:100%;font-size:.95rem}
+.doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.doc th{color:var(--mar)}
+.table-scroll{overflow-x:auto}
+.note{background:var(--blush);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;color:var(--ink)}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.file{display:block;padding:16px 18px;border-radius:16px;background:var(--blush2);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:transform .2s}
+.file:hover{transform:translateY(-3px)}
+.file strong{display:block;font:600 1.1rem var(--d);color:var(--mar)}
+.file span{font-size:.9rem;color:var(--muted)}
+.updated{margin-top:36px!important;font-size:.9rem;color:var(--muted)}
+.doc-other{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.doc-other a{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.doc-other a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.doc-other a:hover{color:var(--mar);background:var(--sky)}
+.toc{max-height:calc(100vh - 120px);overflow:auto}
+.doc h4{font:700 1.02rem/1.3 var(--b);color:var(--ink);margin-top:18px}
+.doc .src{font-size:.9rem;color:var(--muted)}
+.doc figure a{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line);cursor:zoom-in}
+.doc figure img{width:100%;height:auto;border-radius:0}
+.doc figure.narrow{max-width:420px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;align-items:start;margin-top:20px}
+.figs figure{margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px;align-items:start;margin-top:16px}
+.cols>figure{margin-top:0}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.specs div{background:var(--blush2);border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.specs b{display:block;font:600 1.3rem/1.2 var(--d);color:var(--mar)}
+.specs span{font-size:.86rem;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.steps{counter-reset:st;list-style:none;padding:0!important}
+.steps li{counter-increment:st;position:relative;padding-left:44px;min-height:32px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--sky);color:var(--navy);white-space:nowrap}
+.pill.done{background:#dff3e4;color:#1d5b2c}.pill.no{background:#ffe1e7;color:#7a2430}
+.doc td{vertical-align:top}
+.credits{font-size:.95rem;color:var(--muted)}
+:root{--accent:#7a2430}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fish" viewBox="0 0 64 40"><path d="M48 20L63 7Q59 20 63 33Z" fill="var(--f2,#7a2430)"/><path d="M24 7Q31 -2 40 8Z" fill="var(--f2,#7a2430)" opacity=".9"/><ellipse cx="29" cy="20" rx="22" ry="15" fill="var(--f1,#5ec8d0)"/><path d="M36 8Q42 20 36 32" fill="none" stroke="var(--f2,#7a2430)" stroke-width="3" stroke-linecap="round" opacity=".35"/><circle cx="17" cy="17" r="4.6" fill="#fff"/><circle cx="16.2" cy="17.4" r="2.5" fill="#1b1b1b"/><circle cx="15.4" cy="16.4" r=".9" fill="#fff"/><circle cx="20" cy="25.5" r="3" fill="#ff8aa0" opacity=".55"/><path d="M11.5 23q3 3 6 0" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/></symbol></svg>
+<div class="fishes" id="fishes" aria-hidden="true"></div>
+<div class="bubbles" aria-hidden="true">
+<i style="--s:14px;--x:5%;--t:19s;--dl:0s"></i><i style="--s:8px;--x:13%;--t:15s;--dl:4s;--dx:-30px"></i><i style="--s:26px;--x:22%;--t:25s;--dl:9s"></i><i style="--s:10px;--x:34%;--t:17s;--dl:2s;--dx:40px"></i><i style="--s:18px;--x:47%;--t:21s;--dl:7s;--dx:-20px"></i><i style="--s:7px;--x:58%;--t:14s;--dl:11s"></i><i style="--s:30px;--x:70%;--t:27s;--dl:3s;--dx:30px"></i><i style="--s:11px;--x:81%;--t:18s;--dl:8s"></i><i style="--s:16px;--x:90%;--t:22s;--dl:1s;--dx:-40px"></i><i style="--s:22px;--x:64%;--t:23s;--dl:15s;--dx:-30px"></i>
+</div>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/images/logo.svg" alt="" width="42" height="42"><span>WIRED AUV<small>Texas A&amp;M</small></span></a>
+<button class="tg" type="button" aria-expanded="false" aria-controls="nv" aria-label="Open menu">☰</button>
+<nav id="nv" aria-label="Main">
+<a href="/">Home</a><a href="/vehicles/">Vehicles</a><a href="/team/">Team</a><a href="/gallery/">Gallery</a><a href="/achievements/">Achievements</a>
+<div class="dd">
+<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-menu">Technical Documentation<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dd-menu" id="dd-menu">
+<a href="/docs/systems/" style="--c:#073f47">Systems Engineering</a>
+<a href="/docs/mechanical/" style="--c:#7a2430" aria-current="page">Mechanical</a>
+<a href="/docs/electrical/" style="--c:#0f7c88">Electrical</a>
+<a href="/docs/programming/" style="--c:#5ec8d0">Programming</a>
+<a href="/docs/business/" style="--c:#c4687a">Business</a>
+</div>
+</div>
+<a href="/sponsors/">Sponsors</a><a href="/contact/">Contact</a>
+</nav>
+</div></header>
+
+<main id="content">
+<section class="doc-hero">
+<div class="wrap">
+<span class="eyebrow">Technical Documentation</span>
+<h1>Mechanical</h1>
+<p class="lede">The hull, frame, seals, and everything that keeps the electronics dry.</p>
+<div class="bar" aria-hidden="true"></div>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap doc-layout">
+<aside class="toc" aria-label="On this page"><b>On this page</b><div id="toc"></div></aside>
+
+<article class="doc">
+<!-- ================================================================
+  ✏️  EDITABLE SECTION — Mechanical documentation
+  Edit anything between this comment and the "END EDITABLE SECTION"
+  comment below. The "On this page" menu builds itself from every <h2>.
+
+  Building blocks you can copy:
+    <h2>Section title</h2>              new section (shows in the menu)
+    <h3>Sub-heading</h3>
+    <p>Paragraph text.</p>
+    <ul><li>Bullet</li></ul>
+    <p class="note">Highlighted tip or warning.</p>
+    <figure><img src="/assets/images/your-photo.jpg" alt="Describe it">
+      <figcaption>Caption</figcaption></figure>
+    <pre><code>code or commands</code></pre>
+    <div class="table-scroll"><table>
+      <tr><th>Part</th><th>Spec</th></tr>
+      <tr><td>Thruster</td><td>T200</td></tr></table></div>
+    <div class="files">
+      <a class="file" href="LINK"><strong>Title</strong><span>What it is</span></a>
+    </div>
+
+  Put images in /assets/images/ and PDFs anywhere under /public
+  (e.g. /docs/mechanical/report.pdf), then link to them.
+================================================================= -->
+
+<p class="src">From the Preliminary Design Review (PDR), November 15, 2026.</p>
+
+<h2>Overview</h2>
+<div class="cols">
+<div>
+<h4>What the subteam owns</h4>
+<ul>
+<li><strong>Structural:</strong> chassis and frame, electronics bay (hull), watertightness</li>
+<li><strong>Mechanisms:</strong> torpedo launcher, robotic arm</li>
+</ul>
+<h4>Main TPMs we address</h4>
+<div class="specs"><div><b>22 kg</b><span>Weight</span></div><div><b>10 m</b><span>Depth rating</span></div></div>
+</div>
+<figure><a href="/assets/images/docs/mechanical/s035-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s035-0.jpg" width="1215" height="909" alt="Swim Shady during pool testing" loading="lazy" decoding="async"></a><figcaption>Swim Shady during pool testing.</figcaption></figure>
+</div>
+<h3>Objectives</h3>
+<p>Design reliable mechanical systems that are mission-effective, with every assembly modular and intentional.</p>
+<ul>
+<li><strong>Reliability over complexity:</strong> choose solutions that are easy to test and iterate on.</li>
+<li><strong>Mission effectiveness:</strong> every design choice supports navigation and task completion.</li>
+<li><strong>Modularity:</strong> quick repairs and fast assembly.</li>
+</ul>
+
+<h2>Lessons from Swim Shady</h2>
+<div class="cols">
+<div>
+<h4>Decided at PDR</h4>
+<ul>
+<li>Redesign the battery hull and battery connections</li>
+<li>Redesign thruster protection</li>
+<li>Redesign the end cap connection</li>
+</ul>
+<h4>In progress</h4>
+<ul>
+<li>End cap watertightness iteration</li>
+<li>Battery connection</li>
+</ul>
+</div>
+<div class="figs">
+<figure><a href="/assets/images/docs/mechanical/s037-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s037-0.jpg" width="552" height="735" alt="Swim Shady end cap" loading="lazy" decoding="async"></a><figcaption>Swim Shady end cap.</figcaption></figure>
+<figure><a href="/assets/images/docs/mechanical/s037-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s037-1.jpg" width="552" height="735" alt="Swim Shady battery wiring" loading="lazy" decoding="async"></a><figcaption>Swim Shady battery wiring.</figcaption></figure>
+</div>
+</div>
+
+<h2>CAD progress</h2>
+<div class="figs">
+<figure><a href="/assets/images/docs/mechanical/s029-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s029-0.jpg" width="1032" height="960" alt="Rough draft of the full robot: hull on the frame" loading="lazy" decoding="async"></a><figcaption>Rough draft of the full robot: hull on the frame.</figcaption></figure>
+<figure><a href="/assets/images/docs/mechanical/s029-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s029-1.jpg" width="1593" height="960" alt="Claw arm CAD" loading="lazy" decoding="async"></a><figcaption>Claw arm CAD.</figcaption></figure>
+</div>
+
+<h2>Hull</h2>
+<div class="cols">
+<div>
+<div class="specs"><div><b>7.14 kg</b><span>Current mass (goal 8 kg)</span></div><div><b>14 × 14 in</b><span>Width × length</span></div><div><b>7.5 in</b><span>Height (7.75 in with acrylic lid)</span></div></div>
+<h4>Interfaces</h4>
+<ul>
+<li>Sits on two T-slot aluminum extrusions.</li>
+<li>Cable penetrators are split across different sides to reduce electrical noise (agreed with the electrical subteam).</li>
+</ul>
+</div>
+<figure><a href="/assets/images/docs/mechanical/s038-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s038-0.jpg" width="1359" height="1035" alt="Hull CAD" loading="lazy" decoding="async"></a><figcaption>Hull CAD.</figcaption></figure>
+</div>
+<h3>Stress analysis</h3>
+<ul>
+<li>Fixed geometry at the bottom of the hull.</li>
+<li>1,000 N applied to the top, 4,000 N to the sides.</li>
+<li>Peak stress about 5.43 × 10<sup>7</sup> N/m².</li>
+<li>The holes will hold cable penetrators, which stops them from warping.</li>
+</ul>
+<div class="figs">
+<figure><a href="/assets/images/docs/mechanical/s039-2.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s039-2.jpg" width="1035" height="522" alt="Load case on the hull" loading="lazy" decoding="async"></a><figcaption>Load case on the hull.</figcaption></figure>
+<figure><a href="/assets/images/docs/mechanical/s039-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s039-0.jpg" width="1038" height="540" alt="Stress results" loading="lazy" decoding="async"></a><figcaption>Stress results.</figcaption></figure>
+<figure><a href="/assets/images/docs/mechanical/s039-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s039-1.jpg" width="1035" height="540" alt="Stress results, second view" loading="lazy" decoding="async"></a><figcaption>Stress results, second view.</figcaption></figure>
+</div>
+
+<h2>Frame</h2>
+<div class="cols">
+<div>
+<div class="specs"><div><b>2.5 kg</b><span>Current mass (goal under 6.8 kg)</span></div><div><b>16 × 16 in</b><span>Width × length</span></div><div><b>6 in</b><span>Height</span></div></div>
+<h4>Interfaces</h4>
+<ul>
+<li>How everything fits inside</li>
+<li>Wire management</li>
+<li>Thruster placement</li>
+</ul>
+</div>
+<figure><a href="/assets/images/docs/mechanical/s041-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s041-0.jpg" width="1512" height="1074" alt="Frame CAD" loading="lazy" decoding="async"></a><figcaption>Frame CAD.</figcaption></figure>
+</div>
+
+<h2>Robotic arm</h2>
+<h3>Trade study</h3>
+<p>We compared arm mechanisms from other RoboSub teams to find the best design for us.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Design</th><th>Mechanism</th><th>Reliability and joint complexity</th><th>Pneumatics / electronics</th><th>Cost</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>UC Berkeley</td><td>Worm-gear driven claw</td><td>Moderate</td><td>Low overhead</td><td>$45–$60</td><td>Competitive alternative</td></tr>
+<tr><td>UCLA</td><td>Linear pneumatic actuator driving a four-bar linkage with flexible TPU grippers</td><td>Moderate–high</td><td>High overhead</td><td>$25–$35</td><td>Almost chosen</td></tr>
+<tr><td>National University of Singapore</td><td>Direct-drive rotary electric claw</td><td>Low</td><td>Moderate</td><td>$70+</td><td>Alternative</td></tr>
+<tr><td><strong>VEX arm</strong></td><td>Simple two-gear system that opens the claw</td><td>High</td><td>Moderate</td><td>$20</td><td><span class="pill done">Winner</span></td></tr>
+</tbody>
+</table></div>
+<p>The VEX-style claw won on simplicity.</p>
+<h3>Arm design</h3>
+<div class="cols">
+<div><div class="specs"><div><b>0.05 kg</b><span>Current mass (goal 0.1 kg)</span></div><div><b>2.5 × 4.5 × 3 in</b><span>W × L × H</span></div></div><p>Mounts to the bottom of the frame.</p></div>
+<figure><a href="/assets/images/docs/mechanical/s043-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s043-0.jpg" width="1296" height="804" alt="Claw arm CAD with servo" loading="lazy" decoding="async"></a><figcaption>Claw arm CAD with servo.</figcaption></figure>
+</div>
+
+<h2>Torpedoes</h2>
+<h3>Trade study</h3>
+<p>We studied other teams’ torpedo systems to find the best balance of conflicting requirements.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Design</th><th>Mechanism</th><th>Simplicity</th><th>Reliability</th><th>Speed / power</th><th>Cost</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Duke</td><td>Servo gear lock and spring</td><td>Moderate</td><td>High</td><td>Moderate</td><td>Low–moderate</td><td>Alternative</td></tr>
+<tr><td>NUS Bumblebee</td><td>Pneumatic valve and compressed air</td><td>Low</td><td>High</td><td>High</td><td>High</td><td>Not considered</td></tr>
+<tr><td><strong>Inspiration design</strong></td><td>Servo arm, gate and spring</td><td>High</td><td>High</td><td>Moderate</td><td>Low</td><td><span class="pill done">Winner</span></td></tr>
+</tbody>
+</table></div>
+<p>The servo-and-spring design won because it is simple and a proven, reliable method.</p>
+<h3>Launcher</h3>
+<div class="cols">
+<div><div class="specs"><div><b>&lt; 1.5 kg</b><span>Goal mass</span></div><div><b>7 × 9 × 5 in</b><span>W × L × H</span></div></div><ul>
+<li>Modular and easy to build</li>
+<li>Structurally stable, so launches are accurate</li>
+</ul></div>
+<div class="figs">
+<figure><a href="/assets/images/docs/mechanical/s045-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s045-0.jpg" width="1068" height="630" alt="Launcher housing" loading="lazy" decoding="async"></a><figcaption>Launcher housing.</figcaption></figure>
+<figure><a href="/assets/images/docs/mechanical/s045-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s045-1.jpg" width="726" height="570" alt="Release gate" loading="lazy" decoding="async"></a><figcaption>Release gate.</figcaption></figure>
+</div>
+</div>
+<h3>Torpedo</h3>
+<div class="cols">
+<div><div class="specs"><div><b>&lt; 0.5 kg</b><span>Goal mass</span></div><div><b>2 in</b><span>Max diameter</span></div><div><b>6 in</b><span>Length</span></div></div><ul>
+<li>Sized to the competition rules</li>
+<li>Accurate when launched</li>
+<li>Buoyancy tuned</li>
+</ul></div>
+<figure class="narrow"><a href="/assets/images/docs/mechanical/s046-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s046-0.jpg" width="1089" height="1032" alt="Torpedo CAD" loading="lazy" decoding="async"></a><figcaption>Torpedo CAD.</figcaption></figure>
+</div>
+<h3>How the launcher works</h3>
+<ol class="steps">
+<li>Two springs sit behind the torpedoes, attached to the box with a split-key-ring style mount, and are held compressed by a gate.</li>
+<li>The gate is L-shaped: a hollow vertical gate with a horizontal arm. Two vertical columns on the arm slot into the torpedoes to hold them in place.</li>
+<li>Two small vertical springs hold the gate up so the torpedoes are not released early.</li>
+<li>To fire, the servo pushes the gate down against the small springs. The gate no longer holds back the main springs, and the torpedoes launch.</li>
+<li>The box holds everything in place.</li>
+</ol>
+
+<h2>Manufacturing plan</h2>
+<h3>Hull</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Part</th><th>Step</th><th>Process</th></tr></thead>
+<tbody>
+<tr><td>Main rim</td><td>Profile roughing</td><td>OMAX waterjet with +0.030″ stock allowance</td></tr>
+<tr><td>Main rim</td><td>O-ring seal groove</td><td>Haas CNC mill interpolation (0.002″ depth tolerance)</td></tr>
+<tr><td>Sides and back</td><td>Perimeter rough cut</td><td>Vertical bandsaw (10–14 TPI HSS blade with coolant)</td></tr>
+<tr><td>Sides and back</td><td>Edge squaring</td><td>Manual mill 4-edge pass (½″ carbide end mill, +0.100″ stickout)</td></tr>
+<tr><td>Sides and back</td><td>Hole pattern</td><td>DRO corner touch-off, spot drill, bore and deburr</td></tr>
+<tr><td>Front viewport and lid</td><td>Profile</td><td>Laser cut acrylic for a smooth, stress-free, optically clear edge</td></tr>
+<tr><td>Bottom plate</td><td>Cutout</td><td>Bandsaw or waterjet, depending on machine availability</td></tr>
+</tbody>
+</table></div>
+<h3>Frame</h3>
+<ul>
+<li><strong>Structural bars:</strong> bandsaw to length, square the ends on the belt sander.</li>
+<li><strong>Angled brackets:</strong> shear or bandsaw an oversized aluminum sheet blank, square it and drill holes on the manual mill, then bend 90° and fold the gusset on the press brake.</li>
+<li><strong>L-brackets:</strong> start from angle stock, bandsaw, then manual mill to face, square and drill mounting holes.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead><tr><th>FEDC machine</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>OMAX waterjet</td><td>Rim cutout, front</td></tr>
+<tr><td>Haas CNC mill</td><td>Precision rim O-ring groove</td></tr>
+<tr><td>Manual mill</td><td>Side and back edge squaring, holes</td></tr>
+<tr><td>Bandsaw and sander</td><td>Side stock sizing, frame bars, acrylics</td></tr>
+</tbody>
+</table></div>
+<h3>Timeline (Jan 19 – Mar 15)</h3>
+<p>FEDC waterjet staff have about a 6-week queue, so drawings for the rim, front and bottom are prepared in December and submitted on day one. The team machines everything else in-house while waiting.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Week</th><th>In-house work</th><th>FEDC track</th></tr></thead>
+<tbody>
+<tr><td>W1: Jan 19–25</td><td>Frame structural bars: bandsaw to length, belt-sand ends</td><td>Submit rim, front and bottom drawings</td></tr>
+<tr><td>W2: Jan 26 – Feb 1</td><td>Frame mounting brackets: manual mill slotting and hole drilling</td><td>Queued</td></tr>
+<tr><td>W3: Feb 2–8</td><td>Internal frame pre-assembly and acrylic cuts: test-fit bars, brackets and hardware; laser or saw cut acrylic</td><td>Queued</td></tr>
+<tr><td>W4: Feb 9–15</td><td>Hull back panel and hole patterns: edge squaring, DRO spot-drill and bore</td><td>Queued</td></tr>
+<tr><td>W5: Feb 16–22</td><td>Hull side panels: bandsaw rough cut and 4-edge squaring</td><td>Queued</td></tr>
+<tr><td>W6: Feb 23 – Mar 1</td><td>Rim buffer and fixturing prep: sub-plate and CAM program for the Haas</td><td>Staff machining</td></tr>
+<tr><td>W7–10: Mar 2–30</td><td>Final rim CNC pass and full assembly: O-ring groove, hull sealing (welding)</td><td>Haas CNC pass on Mar 2</td></tr>
+</tbody>
+</table></div>
+<figure><a href="/assets/images/docs/mechanical/s033-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/s033-0.jpg" width="1600" height="923" alt="Gantt chart of the mechanical schedule" loading="lazy" decoding="async"></a><figcaption>Mechanical project schedule, September to August.</figcaption></figure>
+
+<h2>Risks</h2>
+<div class="cols">
+<div><figure><a href="/assets/images/docs/mechanical/r048.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/r048.jpg" width="1359" height="1086" alt="Structural risk matrix" loading="lazy" decoding="async"></a><figcaption>Structural risks.</figcaption></figure><ul>
+<li><strong>A: Water leaks.</strong> Swim Shady had occasional leaks. Mitigation: switch sealing from marine weld to marine epoxy.</li>
+<li><strong>B: Frame structural failure.</strong> Mitigation: material trade study, weight analysis and simulation.</li>
+<li><strong>C: Corrosion.</strong> Mitigation: material trade study.</li>
+<li><strong>D: Stripped bolt threads.</strong> Mitigation: stronger fasteners.</li>
+<li><strong>E: Sealing material degrades.</strong> Mitigation: O-ring lube.</li>
+</ul></div>
+<div><figure><a href="/assets/images/docs/mechanical/r049.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/r049.jpg" width="1380" height="1086" alt="Mechanism risk matrix" loading="lazy" decoding="async"></a><figcaption>Mechanism risks.</figcaption></figure><ul>
+<li><strong>A: Torpedo doesn’t fire.</strong></li>
+<li><strong>B: Robotic arm jams.</strong></li>
+<li><strong>C: Propulsion failure.</strong> Mitigation: systems engineering.</li>
+<li><strong>D: Buoyancy issues.</strong> Mitigation: weight analysis and simulation.</li>
+</ul></div>
+</div>
+<h3>Welding</h3>
+<div class="cols">
+<figure><a href="/assets/images/docs/mechanical/r040.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/mechanical/r040.jpg" width="1290" height="1086" alt="Welding risk matrix" loading="lazy" decoding="async"></a><figcaption>Welding risks.</figcaption></figure>
+<div><ul>
+<li>A: Not enough welding experience</li>
+<li>B: Aluminum is difficult to weld</li>
+<li>C: Box design</li>
+<li>D: Waterproofing</li>
+</ul><p><strong>Mitigation:</strong> welding classes, experienced welders, and JB Weld.</p></div>
+</div>
+
+<h2>Next steps for CDR</h2>
+<ul>
+<li>Finish simulations and confirm the design.</li>
+<li>Order materials early to allow for lead times.</li>
+<li>Start the manufacturing plan and submit designs to FEDC.</li>
+</ul>
+
+<h2>Contributors</h2>
+<p class="credits">CAD and manufacturing: Medha Kandimalla, Vasudha Chilkoor, Anika Bose. Mechanical: Nadia Analil, Mihika Varshney, Meghana Arun, Jimena de la Maza, Daphne Yao, Tanishka Chouhan, Valeria Cespedes, Shivali Sahu, Arisha Amreen</p>
+
+<p class="updated">Last updated: <time datetime="2026-11">November 2026</time>, after the Preliminary Design Review</p>
+
+<!-- ======================= END EDITABLE SECTION ======================= -->
+</article>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>More documentation</h2>
+<div class="doc-other"><a href="/docs/systems/" style="--c:#073f47">Systems Engineering</a><a href="/docs/electrical/" style="--c:#0f7c88">Electrical</a><a href="/docs/programming/" style="--c:#5ec8d0">Programming</a><a href="/docs/business/" style="--c:#c4687a">Business</a></div>
+</div>
+</section>
+</main>
+
+<footer><svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V32C240 2 480 4 720 28S1200 56 1440 18V60Z" fill="#500000"/></svg><div class="wrap">
+<div class="g">
+<div><h3>WIRED AUV</h3><p>Women in Robotics, Engineering &amp; Development<br>Texas A&amp;M University, College Station, TX</p><p><a href="mailto:reaf.tamu@gmail.com">reaf.tamu@gmail.com</a></p></div>
+<div><h3>Explore</h3><p><a href="/vehicles/">Vehicles</a><br><a href="/team/">Meet the team</a><br><a href="/achievements/">Achievements</a><br><a href="/sponsors/">Sponsors</a></p></div>
+<div><h3>Follow</h3><p><a href="https://www.instagram.com/wired.auv/" target="_blank" rel="noreferrer">Instagram</a><br><a href="https://www.facebook.com/WEREAFTAMU/" target="_blank" rel="noreferrer">Facebook</a><br><a href="https://robosub.org/" target="_blank" rel="noreferrer">RoboSub</a></p></div>
+</div>
+<div class="legal">© 2026 TAMU WIRED AUV. Formerly REAF / WE REAF.</div>
+</div></footer>
+
+<script>
+(function(){
+var t=document.querySelector('.tg'),n=document.getElementById('nv');
+t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu')});
+var dd=document.querySelector('.dd'),db=dd.querySelector('.dd-btn');
+function setDD(o){dd.classList.toggle('open',o);db.setAttribute('aria-expanded',o)}
+db.addEventListener('click',function(e){e.stopPropagation();setDD(!dd.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!dd.contains(e.target))setDD(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){setDD(false);db.focus()}});
+document.querySelectorAll('.bubbles i').forEach(function(b){b.addEventListener('pointerenter',function(){b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},900)})});
+})();
+(function(){
+var layer=document.getElementById('fishes');
+if(!layer||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var cfg=[{w:54,a:'#5ec8d0',b:'#7a2430'},{w:40,a:'#ffc9d3',b:'#5ec8d0'},{w:34,a:'#7a2430',b:'#ffc9d3'},{w:58,a:'#9fe3e8',b:'#500000'},{w:30,a:'#ffb3c1',b:'#0f7c88'},{w:46,a:'#5ec8d0',b:'#ffc9d3'},{w:36,a:'#c4687a',b:'#9fe3e8'}];
+var W=innerWidth,H=innerHeight,mx=-999,my=-999;
+function rY(){return 70+Math.random()*Math.max(100,H-170)}
+var F=cfg.map(function(c,i){
+  var el=document.createElement('div');el.className='fish';
+  el.style.setProperty('--w',c.w+'px');el.style.setProperty('--f1',c.a);el.style.setProperty('--f2',c.b);
+  el.innerHTML='<svg viewBox="0 0 64 40" aria-hidden="true"><use href="#fish"/></svg>';
+  layer.appendChild(el);
+  return {el:el,w:c.w,x:Math.random()*W,by:rY(),dir:i%2?1:-1,sp:.35+Math.random()*.5,ph:Math.random()*6,fr:.6+Math.random()*.8,am:10+Math.random()*18,fx:0,fy:0,dash:0,face:i%2?-1:1,y:0};
+});
+addEventListener('resize',function(){W=innerWidth;H=innerHeight});
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerup',function(e){if(e.pointerType==='touch'){mx=-999;my=-999}});
+function burst(x,y){
+  for(var i=0;i<3;i++){var h=document.createElement('span');h.className='heart';h.textContent='\u2665';h.style.left=(x+(Math.random()*30-15))+'px';h.style.top=y+'px';h.style.setProperty('--hx',(Math.random()*40-20)+'px');layer.appendChild(h);setTimeout(function(n){return function(){n.remove()}}(h),1500)}
+  for(var j=0;j<4;j++){var b=document.createElement('span');b.className='pop-b';var s=6+Math.random()*10;b.style.width=b.style.height=s+'px';b.style.left=(x+(Math.random()*40-20))+'px';b.style.top=(y-6)+'px';b.style.setProperty('--hx',(Math.random()*30-15)+'px');layer.appendChild(b);setTimeout(function(n){return function(){n.remove()}}(b),1300)}
+}
+addEventListener('pointerdown',function(e){
+  F.forEach(function(f){
+    var cx=f.x+f.w/2,cy=f.y+f.w*.31;
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<f.w*.8+14){
+      f.el.classList.remove('boop');void f.el.offsetWidth;f.el.classList.add('boop');
+      burst(cx,cy);f.dash=5;
+    }
+  });
+});
+function tick(t){
+  if(!document.hidden){
+    F.forEach(function(f){
+      var y=f.by+Math.sin(t/1000*f.fr+f.ph)*f.am;
+      var dx=(f.x+f.w/2)-mx,dy=(y+f.w*.31)-my,d=Math.hypot(dx,dy);
+      if(d<170){var k=(170-d)/170*1.5;f.fx+=dx/(d||1)*k;f.fy+=dy/(d||1)*k*.6}
+      f.fx*=.94;f.fy*=.94;f.dash*=.95;
+      var mv=f.dir*(f.sp+f.dash)+f.fx;
+      f.x+=mv;f.by=Math.max(50,Math.min(H-70,f.by+f.fy));
+      if(Math.abs(mv)>.2)f.face=mv>0?-1:1;
+      if(f.x>W+90){f.x=-f.w-70;f.by=rY()}else if(f.x<-f.w-90){f.x=W+70;f.by=rY()}
+      f.y=y;
+      f.el.style.transform='translate('+f.x+'px,'+y+'px) scaleX('+f.face+')';
+    });
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+
+(function(){
+var doc=document.querySelector('.doc'),toc=document.getElementById('toc');
+if(!doc||!toc)return;
+var used={};
+doc.querySelectorAll('h2').forEach(function(h){
+  if(!h.id){var s=h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';var id=s,i=2;while(used[id]||document.getElementById(id))id=s+'-'+i++;h.id=id}
+  used[h.id]=1;
+  var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;toc.appendChild(a);
+});
+if(!toc.querySelector('a'))toc.parentNode.hidden=true;
+})();
+</script>
+</body>
+</html>

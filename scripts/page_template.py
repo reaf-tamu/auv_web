@@ -22,8 +22,16 @@ HEADER = '''    <a class="skip" href="#content">Skip to content</a>
           <a href="/team/">Team</a>
           <a href="/gallery/">Gallery</a>
           <a href="/achievements/">Achievements</a>
-          <a href="/join/">Join</a>
-          <a href="/faq/">FAQ</a>
+          <div class="nav-dd">
+            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-dd-menu">Technical Documentation <span aria-hidden="true">▾</span></button>
+            <div class="nav-dd-menu" id="nav-dd-menu">
+              <a href="/docs/systems/">Systems Engineering</a>
+              <a href="/docs/mechanical/">Mechanical</a>
+              <a href="/docs/electrical/">Electrical</a>
+              <a href="/docs/programming/">Programming</a>
+              <a href="/docs/business/">Business</a>
+            </div>
+          </div>
           <a href="/sponsors/">Sponsors</a>
           <a href="/contact/">Contact</a>
         </nav>
@@ -61,8 +69,8 @@ FOOT = '''
         <h3>Explore</h3>
         <p><a href="/vehicles/">Vehicles</a><br>
         <a href="/team/">Meet the team</a><br>
-        <a href="/join/">Join the team</a><br>
-        <a href="/faq/">FAQ</a></p>
+        <a href="/achievements/">Achievements</a><br>
+        <a href="/sponsors/">Sponsors</a></p>
       </div>
       <div>
         <h3>Follow</h3>
@@ -97,78 +105,6 @@ def write(rel: str, title: str, description: str, body: str, hero_img: str | Non
 
 
 def main() -> None:
-    write(
-        "join/index.html",
-        "Join the Team | WIRED AUV",
-        "Join WIRED Underwater Robotics at any point in the school year. No experience required.",
-        '''
-    <section class="section">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">2025–2026</p>
-          <h2>We want you on the team.</h2>
-          <p class="intro">Fill out the interest form, then show up to meetings. You can join at any point in the school year. Membership is open to all undergraduate engineering students.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://forms.gle/WBBvUqD1bYdxJKo56" target="_blank" rel="noreferrer">Interest form</a>
-            <a class="btn btn-outline" href="/faq/">Read the FAQ</a>
-          </div>
-          <ul class="meet-times" style="margin-top:32px;color:var(--ink)">
-            <li><strong>Programming</strong><span>Tuesdays, 6–7 PM · Zach 282D</span></li>
-            <li><strong>Electrical</strong><span>Thursdays, 7:30–8:30 PM · Zach 282K</span></li>
-            <li><strong>Mechanical</strong><span>Thursdays, 7–9 PM · Zach 250 or FEDC</span></li>
-          </ul>
-          <p style="color:var(--muted)">Locations vary. Email <a href="mailto:reaf.tamu@gmail.com">reaf.tamu@gmail.com</a> to get added to Discord.</p>
-        </div>
-        <div class="frame">
-          <img src="/assets/images/hero-team.jpg" alt="WIRED AUV team at RoboSub">
-        </div>
-      </div>
-    </section>
-''',
-        "/assets/images/hero-team.jpg",
-    )
-
-    write(
-        "faq/index.html",
-        "FAQ | WIRED AUV",
-        "Common questions about joining WIRED Underwater Robotics at Texas A&M.",
-        '''
-    <section class="section">
-      <div class="wrap split">
-        <div class="faq">
-          <details open>
-            <summary>Do I need experience to join?</summary>
-            <p>No. Members of all experience levels are welcome.</p>
-          </details>
-          <details>
-            <summary>What is the time commitment?</summary>
-            <p>About three hours per week: two in a subteam meeting and one in a general meeting. Members can join more than one subteam.</p>
-          </details>
-          <details>
-            <summary>What opportunities does this team bring?</summary>
-            <p>Connections to industry, technical experience, mentorship, and a support system — plus a competition vehicle you helped build.</p>
-          </details>
-          <details>
-            <summary>Can graduate students join?</summary>
-            <p>Typically graduate students mentor from the outside. Membership can be reviewed case by case.</p>
-          </details>
-          <details>
-            <summary>How do I join?</summary>
-            <p>Show up to meetings. Times are listed on the home and join pages. More information is sent through Discord. Email reaf.tamu@gmail.com to be added.</p>
-          </details>
-          <div class="actions" style="margin-top:24px">
-            <a class="btn btn-primary" href="/contact/">More questions? Contact us</a>
-          </div>
-        </div>
-        <div class="frame">
-          <img src="/assets/images/faq-photo.jpg" alt="Team working in the lab">
-        </div>
-      </div>
-    </section>
-''',
-        "/assets/images/faq-photo.jpg",
-    )
-
     write(
         "contact/index.html",
         "Contact | WIRED AUV",

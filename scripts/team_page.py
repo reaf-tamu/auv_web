@@ -126,7 +126,7 @@ def main():
     </section>
     <section class="section">
       <div class="wrap">
-        <p class="intro">Want to be on this page next year? <a href="/join/" style="color:var(--maroon);font-weight:600">Join the team</a>. Historical officer photos from earlier seasons remain in the original Wix archive and will be added to an alumni page as we continue the redesign.</p>
+        <p class="intro">Want to be on this page next year? <a href="/#join" style="color:var(--maroon);font-weight:600">Join the team</a>. Historical officer photos from earlier seasons remain in the original Wix archive and will be added to an alumni page as we continue the redesign.</p>
       </div>
     </section>
 '''

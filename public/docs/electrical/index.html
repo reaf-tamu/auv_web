@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Electrical Documentation | WIRED AUV</title>
+<meta name="description" content="Technical documentation from the WIRED AUV electrical subteam at Texas A&amp;M.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#500000;--mar2:#7a2430;--rose:#c4687a;--blush:#f8ecec;--blush2:#f3fafb;--blue:#0f7c88;--navy:#073f47;--sky:#e1f5f6;--aqua:#5ec8d0;--ink:#2b1515;--muted:#6f5b5b;--line:rgba(80,0,0,.15);--d:"Fraunces",Georgia,serif;--b:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.7 var(--b);overflow-x:hidden}
+a{color:var(--mar)}
+:focus-visible{outline:3px solid var(--mar);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+h1,h2,h3{font-family:var(--d);color:var(--mar);margin:0;line-height:1.06;font-weight:500;letter-spacing:-.015em}
+h1{font-size:clamp(2.8rem,6.8vw,5.4rem);max-width:11ch}
+h2{font-size:clamp(2.1rem,4.4vw,3.2rem);max-width:17ch}
+h3{font-size:1.4rem}
+p{margin:0}.lede{font-size:1.25rem;color:var(--muted);margin-top:22px;max-width:33em}.intro{margin-top:16px;color:var(--muted);max-width:36em}
+section{padding:92px 0;position:relative}
+.alt{background:var(--blush2)}
+.alt::before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V20C180 0 360 0 540 16S900 38 1080 22 1320 4 1440 14V40Z' fill='%23f3fafb'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.eyebrow{display:inline-block;margin-bottom:18px;padding:5px 16px;border-radius:999px;background:var(--sky);color:var(--navy);font-size:.88rem;font-weight:700;letter-spacing:.02em}
+
+.bubbles{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.bubbles i{position:absolute;bottom:-80px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;pointer-events:auto;cursor:pointer;
+ background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.3) 30%,transparent 58%),radial-gradient(circle at 72% 78%,rgba(94,200,208,.4),transparent 55%);
+ border:1.5px solid rgba(15,124,136,.4);box-shadow:inset 0 0 8px rgba(255,255,255,.9),0 2px 6px rgba(7,63,71,.1);animation:rise var(--t) linear infinite;animation-delay:var(--dl)}
+.bubbles i.pop{transition:transform .35s,opacity .35s;transform:scale(1.8)!important;opacity:0}
+@keyframes rise{to{transform:translate(var(--dx,24px),-118vh)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.bubbles,.fishes{display:none}}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.brand{font:600 1.7rem/1 var(--d);color:var(--mar);text-decoration:none}
+.brand small{display:block;font:500 .75rem var(--b);color:var(--muted);margin-top:3px}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav>a,.dd-btn{color:var(--muted);text-decoration:none;font:500 .95rem var(--b);padding:8px 12px;border-radius:999px;background:none;border:0;cursor:pointer}
+nav>a:hover,.dd-btn:hover,.dd.open .dd-btn{color:var(--mar);background:var(--sky)}
+nav a[aria-current]{color:var(--mar);background:var(--sky);font-weight:700}
+.dd{position:relative}
+.dd-btn svg{width:10px;height:10px;margin-left:6px;transition:transform .2s}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-menu{display:none;position:absolute;top:100%;left:0;min-width:210px;margin-top:6px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(7,63,71,.2),inset 0 0 0 1px var(--line);z-index:60}
+.dd.open .dd-menu{display:block}
+@media (hover:hover) and (min-width:961px){.dd:hover .dd-menu{display:block}}
+.dd-menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.dd-menu a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--aqua));flex:none}
+.dd-menu a:hover,.dd-menu a[aria-current]{background:var(--sky);color:var(--mar)}
+.tg{display:none;background:#fff;border:1px solid var(--line);color:var(--mar);font-size:1.3rem;border-radius:12px;width:46px;height:46px}
+@media (max-width:960px){
+ .tg{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;padding:12px 24px 20px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}
+ .dd-btn{width:100%;text-align:left}
+ .dd-menu{position:static;box-shadow:none;margin:0 0 0 12px;padding:4px 0 4px 8px;border-left:3px solid var(--aqua);border-radius:0;min-width:0}
+}
+
+.act{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.b1{background:var(--mar);color:#fff;box-shadow:0 6px 16px rgba(80,0,0,.22)}.b1:hover{background:var(--mar2)}
+.b2{color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+
+.hero{padding:80px 0 100px;overflow:hidden}
+.hg{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.arch{position:relative;max-width:400px;margin:0 auto;width:100%}
+.photo{aspect-ratio:4/5;border-radius:999px 999px 28px 28px;background:linear-gradient(165deg,#073f47,#1aa0ad 55%,#9fe3e8);display:grid;place-items:center;color:rgba(255,255,255,.8);font:500 1rem var(--b);box-shadow:0 20px 50px rgba(7,63,71,.28)}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.4) 30%,transparent 60%),radial-gradient(circle at 72% 78%,rgba(94,200,208,.45),transparent 58%),rgba(255,255,255,.35);border:1.5px solid rgba(255,255,255,.7);box-shadow:inset 0 0 14px rgba(255,255,255,.8),0 6px 18px rgba(7,63,71,.18);animation:bob 7s ease-in-out infinite}
+.orb.a{width:100px;height:100px;right:-14px;top:14%}.orb.b{width:56px;height:56px;left:-10px;top:42%;animation-delay:-2.5s}
+.say{position:absolute;left:-18px;bottom:9%;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 18px;font:600 1rem var(--d);color:var(--mar);box-shadow:0 8px 24px rgba(80,0,0,.18);animation:bob 6s ease-in-out infinite;animation-delay:-1s}
+@media (max-width:860px){.hg{grid-template-columns:1fr}.arch{max-width:300px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.chips li{padding:9px 20px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:line-through;text-decoration-color:var(--blue);text-decoration-thickness:2px;color:var(--muted)}
+.nobody{margin-top:26px;font:600 clamp(1.5rem,3vw,2.1rem)/1.2 var(--d);color:var(--mar2)}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin-top:44px}
+.stat{width:190px;height:190px;border-radius:50%;display:grid;place-content:center;text-align:center;padding:22px;background:radial-gradient(circle at 30% 26%,#fff,rgba(255,255,255,.5) 40%,transparent 66%),var(--sky);box-shadow:inset 0 0 0 1.5px rgba(15,124,136,.25)}
+.stat b{font:600 3.2rem/1 var(--d);color:var(--mar)}
+.stat:nth-child(2) b{color:var(--blue)}.stat:nth-child(3) b{color:var(--navy)}
+.stat span{font-size:.9rem;color:var(--muted);margin-top:6px;line-height:1.35}
+
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:48px}
+.team{position:relative;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(80,0,0,.09),inset 0 0 0 1px var(--line)}
+.ph{border-radius:24px 24px 0 0;aspect-ratio:3/2;display:grid;place-items:center;font:600 4.5rem var(--d);color:rgba(255,255,255,.85);background:linear-gradient(140deg,var(--c1),var(--c2))}
+.bd{padding:22px 24px 26px}.bd p{margin-top:8px;color:var(--muted);font-size:1rem}
+.quip{position:absolute;top:-24px;right:-10px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:12px;font:600 .74rem/1.2 var(--d);color:var(--navy);z-index:3;background:radial-gradient(circle at 30% 26%,#fff,rgba(255,255,255,.55) 40%,transparent 68%),var(--sky);border:1.5px solid rgba(15,124,136,.3);box-shadow:inset 0 0 10px rgba(255,255,255,.9),0 8px 18px rgba(7,63,71,.16);animation:bob 6s ease-in-out infinite}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:40px}}
+.meet{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.meet li{padding:14px 20px;background:#fff;border-radius:16px;border-left:4px solid var(--mar);box-shadow:0 6px 18px rgba(80,0,0,.07)}
+.meet strong{display:block;font:600 1.25rem var(--d);color:var(--mar)}.meet span{color:var(--muted)}
+.vid{aspect-ratio:16/10;border-radius:24px;display:grid;place-items:center;background:linear-gradient(140deg,#073f47,#1aa0ad 60%,#9fe3e8);box-shadow:0 20px 50px rgba(7,63,71,.28)}
+.vid span{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(80,0,0,.3)}
+.vid span::after{content:"";margin-left:6px;border-left:24px solid var(--navy);border-top:14px solid transparent;border-bottom:14px solid transparent}
+
+.sponsors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.sponsor{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:18px;height:96px;padding:16px;font:600 1.05rem var(--d);color:var(--mar);text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:900px){.sponsors{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.sponsors{grid-template-columns:1fr 1fr}}
+
+footer{background:var(--mar);color:#fff;padding:64px 0 30px;position:relative;z-index:2;margin-top:70px}
+.wave{position:absolute;left:0;top:-59px;width:100%;height:60px;display:block}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;font-size:.98rem}
+footer h3{color:#fff;margin-bottom:10px}footer a{color:#fff}footer p{margin-bottom:8px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:.88rem}
+@media (max-width:640px){footer .g{grid-template-columns:1fr}.stat{width:160px;height:160px}.stat b{font-size:2.7rem}}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:50%}
+.sticker{position:absolute;right:-26px;bottom:-22px;width:150px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.28));z-index:4}
+@media (max-width:860px){.sticker{width:110px;right:-10px}}
+
+.fishes{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.fish{position:absolute;left:0;top:0;will-change:transform}
+.fish svg{display:block;width:var(--w);height:auto;overflow:visible;filter:drop-shadow(0 3px 5px rgba(7,63,71,.18))}
+.fish.boop svg{animation:boopy .6s ease}
+@keyframes boopy{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.4) rotate(-14deg)}60%{transform:scale(.88) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.heart{position:absolute;pointer-events:none;font:700 18px var(--b);color:var(--mar2);animation:floatup 1.4s ease-out forwards}
+.pop-b{position:absolute;pointer-events:none;border-radius:50%;border:1.5px solid rgba(15,124,136,.45);background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.2) 40%,rgba(94,200,208,.3));animation:floatup 1.2s ease-out forwards}
+@keyframes floatup{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--hx,0),-70px) scale(1.1);opacity:0}}
+.sparkle{position:absolute;color:var(--aqua);font-size:24px;line-height:1;animation:twk 3s ease-in-out infinite;z-index:3}
+.sparkle:nth-of-type(2){color:var(--rose);animation-delay:-1s}.sparkle:nth-of-type(3){color:var(--mar2);animation-delay:-2s}
+@keyframes twk{50%{opacity:.25;transform:scale(.6) rotate(25deg)}}
+.hint{margin-top:18px;font-size:.92rem;color:var(--muted)}
+.chips li:nth-child(odd){transform:rotate(-1.5deg)}.chips li:nth-child(even){transform:rotate(1.2deg)}
+.team{transition:transform .25s}.team:hover{transform:translateY(-6px) rotate(-.6deg)}
+.stat{animation:bob 7s ease-in-out infinite}.stat:nth-child(2){animation-delay:-2s}.stat:nth-child(3){animation-delay:-4s}
+.btn:active{transform:scale(.96)}
+img{max-width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:var(--mar);color:#fff;padding:10px 14px;z-index:100;border-radius:8px}.skip:focus{left:8px}
+.photo{overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{overflow:hidden}.ph:has(img){display:block}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.vid{border:0;padding:0;width:100%;cursor:pointer}
+.sponsor img{max-height:100%;width:auto;object-fit:contain}
+a.sponsor{text-decoration:none;transition:transform .2s}a.sponsor:hover{transform:translateY(-3px)}
+
+/* ---- Technical Documentation pages ---- */
+.doc-hero{padding:72px 0 40px}
+.doc-hero h1{max-width:14ch}
+.doc-hero .eyebrow{background:var(--sky)}
+.doc-hero .bar{width:84px;height:8px;border-radius:999px;background:var(--accent);margin-top:26px}
+.doc-layout{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
+@media (max-width:860px){.doc-layout{grid-template-columns:1fr;gap:24px}}
+.toc{position:sticky;top:96px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.toc b{display:block;font:600 1rem var(--d);color:var(--mar);margin-bottom:8px}
+.toc a{display:block;padding:5px 0;color:var(--muted);text-decoration:none;font-size:.95rem}
+.toc a:hover{color:var(--mar)}
+@media (max-width:860px){.toc{position:static}}
+.doc{background:#fff;border-radius:24px;padding:36px 40px 44px;box-shadow:0 10px 30px rgba(80,0,0,.08),inset 0 0 0 1px var(--line);min-width:0}
+@media (max-width:640px){.doc{padding:26px 22px 32px}}
+.doc>*+*{margin-top:16px}
+.doc h2{font-size:clamp(1.6rem,3vw,2.1rem);max-width:none;margin-top:44px;padding-top:4px;scroll-margin-top:90px}
+.doc h2:first-child{margin-top:0}
+.doc h3{margin-top:28px}
+.doc ul,.doc ol{padding-left:1.3em}.doc li+li{margin-top:6px}
+.doc img{border-radius:16px;display:block}
+.doc figure{margin:24px 0 0}.doc figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+.doc code{background:var(--sky);color:var(--navy);padding:2px 6px;border-radius:6px;font-size:.92em}
+.doc pre{background:var(--navy);color:#e1f5f6;padding:18px 20px;border-radius:14px;overflow-x:auto;font-size:.9rem;line-height:1.55}
+.doc pre code{background:none;color:inherit;padding:0}
+.doc table{border-collapse:collapse;width:100%;font-size:.95rem}
+.doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.doc th{color:var(--mar)}
+.table-scroll{overflow-x:auto}
+.note{background:var(--blush);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;color:var(--ink)}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.file{display:block;padding:16px 18px;border-radius:16px;background:var(--blush2);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:transform .2s}
+.file:hover{transform:translateY(-3px)}
+.file strong{display:block;font:600 1.1rem var(--d);color:var(--mar)}
+.file span{font-size:.9rem;color:var(--muted)}
+.updated{margin-top:36px!important;font-size:.9rem;color:var(--muted)}
+.doc-other{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.doc-other a{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.doc-other a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.doc-other a:hover{color:var(--mar);background:var(--sky)}
+.toc{max-height:calc(100vh - 120px);overflow:auto}
+.doc h4{font:700 1.02rem/1.3 var(--b);color:var(--ink);margin-top:18px}
+.doc .src{font-size:.9rem;color:var(--muted)}
+.doc figure a{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line);cursor:zoom-in}
+.doc figure img{width:100%;height:auto;border-radius:0}
+.doc figure.narrow{max-width:420px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;align-items:start;margin-top:20px}
+.figs figure{margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px;align-items:start;margin-top:16px}
+.cols>figure{margin-top:0}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.specs div{background:var(--blush2);border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.specs b{display:block;font:600 1.3rem/1.2 var(--d);color:var(--mar)}
+.specs span{font-size:.86rem;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.steps{counter-reset:st;list-style:none;padding:0!important}
+.steps li{counter-increment:st;position:relative;padding-left:44px;min-height:32px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--sky);color:var(--navy);white-space:nowrap}
+.pill.done{background:#dff3e4;color:#1d5b2c}.pill.no{background:#ffe1e7;color:#7a2430}
+.doc td{vertical-align:top}
+.credits{font-size:.95rem;color:var(--muted)}
+:root{--accent:#0f7c88}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fish" viewBox="0 0 64 40"><path d="M48 20L63 7Q59 20 63 33Z" fill="var(--f2,#7a2430)"/><path d="M24 7Q31 -2 40 8Z" fill="var(--f2,#7a2430)" opacity=".9"/><ellipse cx="29" cy="20" rx="22" ry="15" fill="var(--f1,#5ec8d0)"/><path d="M36 8Q42 20 36 32" fill="none" stroke="var(--f2,#7a2430)" stroke-width="3" stroke-linecap="round" opacity=".35"/><circle cx="17" cy="17" r="4.6" fill="#fff"/><circle cx="16.2" cy="17.4" r="2.5" fill="#1b1b1b"/><circle cx="15.4" cy="16.4" r=".9" fill="#fff"/><circle cx="20" cy="25.5" r="3" fill="#ff8aa0" opacity=".55"/><path d="M11.5 23q3 3 6 0" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/></symbol></svg>
+<div class="fishes" id="fishes" aria-hidden="true"></div>
+<div class="bubbles" aria-hidden="true">
+<i style="--s:14px;--x:5%;--t:19s;--dl:0s"></i><i style="--s:8px;--x:13%;--t:15s;--dl:4s;--dx:-30px"></i><i style="--s:26px;--x:22%;--t:25s;--dl:9s"></i><i style="--s:10px;--x:34%;--t:17s;--dl:2s;--dx:40px"></i><i style="--s:18px;--x:47%;--t:21s;--dl:7s;--dx:-20px"></i><i style="--s:7px;--x:58%;--t:14s;--dl:11s"></i><i style="--s:30px;--x:70%;--t:27s;--dl:3s;--dx:30px"></i><i style="--s:11px;--x:81%;--t:18s;--dl:8s"></i><i style="--s:16px;--x:90%;--t:22s;--dl:1s;--dx:-40px"></i><i style="--s:22px;--x:64%;--t:23s;--dl:15s;--dx:-30px"></i>
+</div>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/images/logo.svg" alt="" width="42" height="42"><span>WIRED AUV<small>Texas A&amp;M</small></span></a>
+<button class="tg" type="button" aria-expanded="false" aria-controls="nv" aria-label="Open menu">☰</button>
+<nav id="nv" aria-label="Main">
+<a href="/">Home</a><a href="/vehicles/">Vehicles</a><a href="/team/">Team</a><a href="/gallery/">Gallery</a><a href="/achievements/">Achievements</a>
+<div class="dd">
+<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-menu">Technical Documentation<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dd-menu" id="dd-menu">
+<a href="/docs/systems/" style="--c:#073f47">Systems Engineering</a>
+<a href="/docs/mechanical/" style="--c:#7a2430">Mechanical</a>
+<a href="/docs/electrical/" style="--c:#0f7c88" aria-current="page">Electrical</a>
+<a href="/docs/programming/" style="--c:#5ec8d0">Programming</a>
+<a href="/docs/business/" style="--c:#c4687a">Business</a>
+</div>
+</div>
+<a href="/sponsors/">Sponsors</a><a href="/contact/">Contact</a>
+</nav>
+</div></header>
+
+<main id="content">
+<section class="doc-hero">
+<div class="wrap">
+<span class="eyebrow">Technical Documentation</span>
+<h1>Electrical</h1>
+<p class="lede">Power, sensors, and the electronics that keep the vehicle alive underwater.</p>
+<div class="bar" aria-hidden="true"></div>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap doc-layout">
+<aside class="toc" aria-label="On this page"><b>On this page</b><div id="toc"></div></aside>
+
+<article class="doc">
+<!-- ================================================================
+  ✏️  EDITABLE SECTION — Electrical documentation
+  Edit anything between this comment and the "END EDITABLE SECTION"
+  comment below. The "On this page" menu builds itself from every <h2>.
+
+  Building blocks you can copy:
+    <h2>Section title</h2>              new section (shows in the menu)
+    <h3>Sub-heading</h3>
+    <p>Paragraph text.</p>
+    <ul><li>Bullet</li></ul>
+    <p class="note">Highlighted tip or warning.</p>
+    <figure><img src="/assets/images/your-photo.jpg" alt="Describe it">
+      <figcaption>Caption</figcaption></figure>
+    <pre><code>code or commands</code></pre>
+    <div class="table-scroll"><table>
+      <tr><th>Part</th><th>Spec</th></tr>
+      <tr><td>Thruster</td><td>T200</td></tr></table></div>
+    <div class="files">
+      <a class="file" href="LINK"><strong>Title</strong><span>What it is</span></a>
+    </div>
+
+  Put images in /assets/images/ and PDFs anywhere under /public
+  (e.g. /docs/electrical/report.pdf), then link to them.
+================================================================= -->
+
+<p class="src">From the Preliminary Design Review (PDR), November 15, 2026.</p>
+
+<h2>Overview</h2>
+<div class="cols">
+<div><h4>Power</h4><ul>
+<li>Battery management board (BMB)</li>
+<li>Power distribution</li>
+</ul></div>
+<div><h4>Actuators</h4><ul>
+<li>Actuator PCB (thruster control)</li>
+</ul></div>
+<div><h4>Sensors and processing</h4><ul>
+<li>Jetson PCB</li>
+<li>Sensor integration</li>
+</ul></div>
+<div><h4>Thermal and waterproofing</h4><ul>
+<li>Heat management in the hull</li>
+<li>Cable penetrators and seals</li>
+</ul></div>
+</div>
+<h3>Objectives</h3>
+<p>Design and build safe, reliable electrical systems that deliver power and communication to every subsystem efficiently, while teaching members strong engineering practices.</p>
+<ul>
+<li><strong>Safety and reliability:</strong> protect hardware and people with fusing, voltage cutoffs, kill switches, and heat and leak management.</li>
+<li><strong>Power efficiency:</strong> give every subsystem the right power with minimal losses, for at least 30 minutes of runtime.</li>
+<li><strong>Maintainability:</strong> documented, testable boards that members can debug, repair and learn from.</li>
+</ul>
+
+<h2>System schematic</h2>
+<figure><a href="/assets/images/docs/electrical/s056-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s056-0.jpg" width="1600" height="796" alt="Full electrical system schematic" loading="lazy" decoding="async"></a><figcaption>Power (red) and signal (blue) paths through the whole vehicle.</figcaption></figure>
+
+<h2>Inside the hull</h2>
+<p>The hull interior is 304.8 × 304.8 mm (12 × 12 in). Three custom boards share it.</p>
+<figure><a href="/assets/images/docs/electrical/r057.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/r057.jpg" width="1600" height="583" alt="Dimensions of the three PCBs" loading="lazy" decoding="async"></a><figcaption>Board footprints: the L-shaped Jetson PCB (62 × 61 mm), the battery management board (151 × 164 mm) and the actuator PCB (152 × 165 mm).</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/r058.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/r058.jpg" width="1600" height="1072" alt="Block diagram of the hull layout" loading="lazy" decoding="async"></a><figcaption>Hull layout seen from the front: sensors and cameras on one side, battery and on switch on the other, thrusters and motors below.</figcaption></figure>
+<h3>Mounting</h3>
+<div class="cols">
+<div>
+<p><strong>Plan:</strong> attach standoffs to the hull floor with marine-grade epoxy, then screw the PCBs onto them through their M3 mounting holes. Raising the boards improves airflow.</p>
+<ul>
+<li><strong>Pros:</strong> stable, doesn’t compromise hull integrity, boards can be stacked later.</li>
+<li><strong>Cons:</strong> not adjustable.</li>
+</ul>
+<h4>Alternatives we ruled out</h4>
+<div class="table-scroll"><table>
+<thead><tr><th>Option</th><th>Why not</th></tr></thead>
+<tbody>
+<tr><td>Drilled standoffs</td><td>Risks watertightness</td></tr>
+<tr><td>Welded standoffs</td><td>Very difficult for first-time welders on aluminum</td></tr>
+<tr><td>3D-printed mounts</td><td>Less stable, and block access to the hull floor for cooling</td></tr>
+</tbody>
+</table></div>
+</div>
+<figure class="narrow"><a href="/assets/images/docs/electrical/s059-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s059-0.jpg" width="1029" height="1029" alt="PCB mounted on an epoxied standoff" loading="lazy" decoding="async"></a><figcaption>Standoff epoxied to the hull floor, PCB screwed on top.</figcaption></figure>
+</div>
+
+<h2>Hall effect switches</h2>
+<p>The kill, mission and on switches are magnets outside the hull that trigger Hall effect sensors inside, so no wires pass through the hull wall.</p>
+<div class="cols">
+<div>
+<h4>Why we changed</h4>
+<ul>
+<li><strong>Old design:</strong> a reed switch with a removable magnet key, with holders clamped on by strong magnets. The clamping magnets interfered with the switch, alignment was unstable, and the key was easy to lose.</li>
+<li><strong>New design:</strong> a sliding magnet holder in front of a Hall effect sensor, with more distinct on and off positions.</li>
+</ul>
+</div>
+<figure class="narrow"><a href="/assets/images/docs/electrical/s060-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s060-0.jpg" width="1104" height="828" alt="Hand holding the pink 3D-printed slider prototype" loading="lazy" decoding="async"></a><figcaption>Prototype magnet slider.</figcaption></figure>
+</div>
+<h3>Outside: the magnet slider</h3>
+<ul>
+<li>Three 3D-printed parts: frame, carrier and lid.</li>
+<li>One N52 magnet (¾″ diameter × ¼″) sealed inside the carrier by pausing the print.</li>
+<li>The carrier slides 2 in between the on and off positions.</li>
+<li>A cantilever detent (two flexible prongs) clicks the carrier into place at each end.</li>
+<li>Size: 4.00 × 1.75 × 0.40 in.</li>
+</ul>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s061-2.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s061-2.jpg" width="774" height="564" alt="Exploded view: frame, carrier and lid" loading="lazy" decoding="async"></a><figcaption>Exploded view: frame, carrier and lid.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s061-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s061-1.jpg" width="558" height="333" alt="Slider in the off position" loading="lazy" decoding="async"></a><figcaption>Slider in the off position.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s061-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s061-0.jpg" width="558" height="309" alt="Slider in the on position" loading="lazy" decoding="async"></a><figcaption>Slider in the on position.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s061-3.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s061-3.jpg" width="1068" height="600" alt="Test print" loading="lazy" decoding="async"></a><figcaption>Test print.</figcaption></figure>
+</div>
+<h3>Inside: the sensor holder</h3>
+<div class="cols">
+<div><ul>
+<li>Keeps the Hall effect sensor flat against the inside of the hull wall.</li>
+<li>Outside slider attaches with epoxy or water-resistant glue.</li>
+<li>Inside holder attaches with epoxy or acrylic adhesive (tape was considered so it can be removed).</li>
+</ul></div>
+<figure><a href="/assets/images/docs/electrical/s062-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s062-0.jpg" width="1074" height="756" alt="Preliminary sensor holder design" loading="lazy" decoding="async"></a><figcaption>Preliminary sensor holder design.</figcaption></figure>
+</div>
+<h3>Placement</h3>
+<ul>
+<li><strong>Kill switch:</strong> on the side panel next to the actuator PCB.</li>
+<li><strong>Mission switch:</strong> on the side panel next to the Jetson PCB.</li>
+<li><strong>On switch:</strong> on the side next to the BMB.</li>
+</ul>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s064-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s064-0.jpg" width="648" height="501" alt="Hull, front" loading="lazy" decoding="async"></a><figcaption>Hull, front.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s064-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s064-1.jpg" width="669" height="465" alt="Hull, back" loading="lazy" decoding="async"></a><figcaption>Hull, back.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s064-2.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s064-2.jpg" width="1545" height="969" alt="Hull side with kill and mission switch positions" loading="lazy" decoding="async"></a><figcaption>Hull side with kill and mission switch positions.</figcaption></figure>
+</div>
+
+<h2>Actuator PCB</h2>
+<p>Drives the eight thrusters and the two servos, with fusing, current sensing and the kill switch on one 4-layer board.</p>
+<figure><a href="/assets/images/docs/electrical/s065-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s065-0.jpg" width="1600" height="684" alt="Actuator PCB block diagram" loading="lazy" decoding="async"></a><figcaption>Actuator PCB block diagram.</figcaption></figure>
+<h3>Fuses and power</h3>
+<div class="cols">
+<div><ul>
+<li><strong>Inputs:</strong> 14 V per thruster bank (A1–A4, M1–M4) and a 6 V servo/motor line.</li>
+<li><strong>Thrusters:</strong> 8 × Blue Robotics T200 through Blue Robotics ESCs, each fused at 10 A.</li>
+<li><strong>Servo line:</strong> fused at 5 A. A 2000 Series Dual Mode Servo (25-2, torque) drives the arm and a 25-3 (speed) drives the torpedo.</li>
+<li>Keystone 3557-15 fuse holders (30 A rated), one per line (F1–F9).</li>
+<li>A red LED on every fuse shows when it has blown.</li>
+</ul></div>
+<figure><a href="/assets/images/docs/electrical/s066-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s066-0.jpg" width="996" height="474" alt="Fuse F1 for thruster A1; F2–F8 are identical" loading="lazy" decoding="async"></a><figcaption>Fuse F1 for thruster A1; F2–F8 are identical.</figcaption></figure>
+</div>
+<h3>Current sensing</h3>
+<div class="cols">
+<div><ul>
+<li>9 shunt current sensors: one per thruster plus the motor line.</li>
+<li>An INA219 per channel, across a 3 mΩ, 1 W, 2512 Kelvin shunt.</li>
+<li>10 A × 3 mΩ = 30 mV, inside the INA219’s ±40 mV range.</li>
+<li>P = I²R = (10 A)² × 3 mΩ = 0.3 W, 30% of the shunt’s rating.</li>
+<li>All sensors share one I²C bus to the Pico, each with a unique address set by A0/A1.</li>
+</ul></div>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s067-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s067-0.jpg" width="930" height="627" alt="INA219 current sensor" loading="lazy" decoding="async"></a><figcaption>INA219 current sensor.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s067-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s067-1.jpg" width="789" height="507" alt="Shunt resistor" loading="lazy" decoding="async"></a><figcaption>Shunt resistor.</figcaption></figure>
+</div>
+</div>
+<h3>Design debate: servo stall cutoff</h3>
+<p>Should the Jetson cut servo power if stall current lasts too long?</p>
+<div class="cols">
+<div><h4>For</h4><ul>
+<li>A stall can draw less than the 5 A fuse rating and never blow it.</li>
+<li>The hardware already exists: INA219, 3 mΩ shunt (R51) and a MOSFET (Q2) on the servo line.</li>
+<li>Software can act early (for example, above 2.5 A for more than 2 s).</li>
+<li>Protects the servo, wiring and 6 V supply.</li>
+</ul></div>
+<div><h4>Against</h4><ul>
+<li>Load spikes can look like stalls and cause false trips.</li>
+<li>The cutoff depends on software; only the fuse is guaranteed.</li>
+<li>The servo goes limp and can’t hold position.</li>
+<li>Without extra hardware, the kill path is all-or-nothing.</li>
+</ul></div>
+</div>
+<p><strong>Our position:</strong> soft-stop first (PWM to 0), and only cut power if the stall continues. The fuse stays as the hardware backstop.</p>
+<h3>ESC footprint</h3>
+<div class="cols">
+<div><ul>
+<li>8 × Blue Robotics Basic ESCs soldered onto the 4-layer power board.</li>
+<li>Phase outputs go to two 12-pin connectors.</li>
+<li>Each ESC has its own fuse and current sensing.</li>
+<li>ESC size: 17.1 × 32.0 × 3.3 mm (0.67 × 1.26 × 0.13 in); wire length 20 mm; pads 3 × 2 mm.</li>
+</ul></div>
+<figure><a href="/assets/images/docs/electrical/s069-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s069-0.jpg" width="1449" height="1209" alt="ESC footprints on the actuator PCB layout" loading="lazy" decoding="async"></a><figcaption>ESC footprints on the actuator PCB layout.</figcaption></figure>
+</div>
+<div class="table-scroll"><table>
+<thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead>
+<tbody>
+<tr><td>Solder cut wires to pads (current)</td><td>Simple, less bend in the wires</td><td>Weaker joint</td></tr>
+<tr><td>Solder to through-holes</td><td>Stronger joint</td><td>Wires bend about 90°</td></tr>
+<tr><td>Solder over the top of the ESC</td><td>More contact area</td><td>Very difficult; we lack the right tools</td></tr>
+<tr><td>Board-mountable ESC</td><td>Most reliable and repeatable</td><td>Cost, time, retesting, hard to find</td></tr>
+</tbody>
+</table></div>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s070-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s070-0.jpg" width="1521" height="210" alt="Wires soldered to pads" loading="lazy" decoding="async"></a><figcaption>Wires soldered to pads.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s070-2.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s070-2.jpg" width="1596" height="240" alt="Wires through through-holes" loading="lazy" decoding="async"></a><figcaption>Wires through through-holes.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s070-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s070-1.jpg" width="1233" height="147" alt="Soldered over the ESC" loading="lazy" decoding="async"></a><figcaption>Soldered over the ESC.</figcaption></figure>
+</div>
+<p class="note">Open question at PDR: keep the current pads, switch to through-holes, or move to a board-mountable ESC?</p>
+<h3>PWM signal integrity</h3>
+<div class="cols">
+<div><ul>
+<li>ESCs are split between the top and bottom layers to reduce crosstalk.</li>
+<li>Power and ground planes separate the top and bottom layers.</li>
+<li>Only four vias (one per bottom-layer ESC) to limit interaction between layers.</li>
+<li>Traces are more than 50 mil apart.</li>
+</ul></div>
+<figure><a href="/assets/images/docs/electrical/s071-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s071-0.jpg" width="1404" height="996" alt="PWM routing" loading="lazy" decoding="async"></a><figcaption>PWM routing.</figcaption></figure>
+</div>
+<h3>Kill switch</h3>
+<ul>
+<li>Cuts power to the thrusters and motors by turning off the power MOSFETs.</li>
+<li>Also disables the PWM controller through its enable pin.</li>
+<li>Sends a signal to the Jetson PCB so the code also stops the thrusters.</li>
+</ul>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s072-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s072-0.jpg" width="1122" height="1113" alt="Kill switch logic" loading="lazy" decoding="async"></a><figcaption>Kill switch logic.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s072-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s072-1.jpg" width="1167" height="630" alt="Actuator PWM controller" loading="lazy" decoding="async"></a><figcaption>Actuator PWM controller.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s072-2.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s072-2.jpg" width="435" height="618" alt="Jetson connector" loading="lazy" decoding="async"></a><figcaption>Jetson connector.</figcaption></figure>
+</div>
+<h3>Heat management</h3>
+<div class="cols">
+<div><ul>
+<li>The main heat sources are the kill-switch PMOS transistors and the shunts.</li>
+<li>Two PMOS in parallel per battery bank split the current (Q7/Q8 shown).</li>
+<li>Shunts dissipate 0.3 W in 1 W-rated 2512 packages.</li>
+<li>Wide traces and large copper pours on the 4-layer board.</li>
+</ul></div>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s073-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s073-0.jpg" width="1107" height="792" alt="Parallel PMOS schematic" loading="lazy" decoding="async"></a><figcaption>Parallel PMOS schematic.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s073-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s073-1.jpg" width="750" height="684" alt="Copper pours on the layout" loading="lazy" decoding="async"></a><figcaption>Copper pours on the layout.</figcaption></figure>
+</div>
+</div>
+
+<h2>Jetson PCB</h2>
+<p>The Jetson’s 40-pin header connects to five different boards and sensors. We originally used individual breadboard wires, which bent pins and came loose. The fix is a PCB that seats on the header with a 40-pin female connector and gives every other board a locking connector.</p>
+<figure><a href="/assets/images/docs/electrical/s074-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s074-0.jpg" width="1600" height="651" alt="Table of Jetson PCB connectors" loading="lazy" decoding="async"></a><figcaption>Connector map: actuator PCB, BMB, pinger, pressure sensor and mission switch.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s075-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s075-0.jpg" width="1600" height="1300" alt="Jetson PCB block diagram" loading="lazy" decoding="async"></a><figcaption>Jetson PCB block diagram.</figcaption></figure>
+<h3>Why an L-shaped board</h3>
+<div class="cols">
+<div><ul>
+<li>One side plugs onto the Jetson’s 40-pin header while the other holds the five connectors, saving space without putting the PCB outside the Jetson.</li>
+<li>The L fits around the fan, leaving clearance for airflow.</li>
+</ul></div>
+<figure><a href="/assets/images/docs/electrical/s076-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s076-0.jpg" width="1590" height="972" alt="Jetson PCB mounted on the Jetson" loading="lazy" decoding="async"></a><figcaption>Jetson PCB mounted on the Jetson.</figcaption></figure>
+</div>
+<h3>Header height</h3>
+<p>We compared two ways to raise the board over the header, prioritizing height clearance.</p>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s077-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s077-0.jpg" width="1368" height="768" alt="Two standard female headers stacked" loading="lazy" decoding="async"></a><figcaption>Two standard female headers stacked.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s077-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s077-1.jpg" width="1368" height="768" alt="One tall female header" loading="lazy" decoding="async"></a><figcaption>One tall female header.</figcaption></figure>
+</div>
+<h3>Routing</h3>
+<div class="cols">
+<div><ul>
+<li>Two copper layers: red on top, blue on the bottom. Crossing traces sit on opposite layers.</li>
+<li>45° bends only.</li>
+<li>Shared signals (3.3 V, ground, the I²C bus) branch from one path instead of separate long runs.</li>
+</ul></div>
+<figure class="narrow"><a href="/assets/images/docs/electrical/s078-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s078-0.jpg" width="1263" height="1218" alt="Jetson PCB routing" loading="lazy" decoding="async"></a><figcaption>Jetson PCB routing.</figcaption></figure>
+</div>
+
+<h2>Battery management board</h2>
+<figure><a href="/assets/images/docs/electrical/r079.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/r079.jpg" width="1590" height="1416" alt="Battery management board block diagram" loading="lazy" decoding="async"></a><figcaption>BMB block diagram: two batteries, protection, and the regulators that feed every rail.</figcaption></figure>
+<h3>Battery connections</h3>
+<div class="cols">
+<div><ul>
+<li><strong>Two inputs:</strong> Battery A and Battery B each have their own connector and fuse.</li>
+<li><strong>Common ground:</strong> both negative terminals share the same ground network.</li>
+<li><strong>Separate power paths:</strong> each battery has its own positive path and MOSFET switch, so they can be controlled independently.</li>
+</ul></div>
+<figure><a href="/assets/images/docs/electrical/s081-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s081-0.jpg" width="1011" height="825" alt="Battery inputs, protection and MOSFET switches" loading="lazy" decoding="async"></a><figcaption>Battery inputs, protection and MOSFET switches.</figcaption></figure>
+</div>
+<h3>Sensors</h3>
+<div class="cols">
+<div><ul>
+<li>Temperature, pressure and humidity sensors sit inside the hull.</li>
+<li>Temperature makes sure the PCBs stay within their limits.</li>
+<li>Pressure and humidity detect leaks.</li>
+</ul></div>
+<figure><a href="/assets/images/docs/electrical/s082-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s082-0.jpg" width="1392" height="1026" alt="MS8607 temperature, pressure and humidity sensor" loading="lazy" decoding="async"></a><figcaption>MS8607 temperature, pressure and humidity sensor.</figcaption></figure>
+</div>
+<h3>Under- and over-voltage lockout</h3>
+<div class="cols">
+<div><ul>
+<li><strong>UVLO</strong> trips below 12.83 V (3.21 V per cell; the battery’s minimum is 3 V).</li>
+<li><strong>OVLO</strong> trips above 17.65 V (4.4 V per cell; the battery’s maximum is 4.2 V).</li>
+<li>Hysteresis stops the comparator from toggling when the voltage hovers near 12.83 V.</li>
+<li>Signal combining merges the four UVLO/OVLO signals into one on/off signal, which switches battery power to the rest of the robot.</li>
+</ul><p class="note">Open question at PDR: should OVLO drop to 17.2 V? It is 17.65 V now to allow for thruster voltage spikes and resistor tolerances.</p></div>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s083-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s083-1.jpg" width="1251" height="723" alt="Battery 1 OVLO comparator" loading="lazy" decoding="async"></a><figcaption>Battery 1 OVLO comparator.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s083-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s083-0.jpg" width="1251" height="702" alt="Battery 1 UVLO comparator" loading="lazy" decoding="async"></a><figcaption>Battery 1 UVLO comparator.</figcaption></figure>
+</div>
+</div>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s084-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s084-0.jpg" width="963" height="1110" alt="Signal combining" loading="lazy" decoding="async"></a><figcaption>Signal combining.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s084-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s084-1.jpg" width="1026" height="1095" alt="Battery on/off switch" loading="lazy" decoding="async"></a><figcaption>Battery on/off switch.</figcaption></figure>
+</div>
+<h3>Regulators</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Rail</th><th>Regulator</th><th>Input</th><th>Rated load</th><th>Feeds</th></tr></thead>
+<tbody>
+<tr><td>14 V buck-boost</td><td>(4–60 V, 0–25 A chip)</td><td>12.83–16.8 V</td><td>25 A</td><td>Thrusters</td></tr>
+<tr><td>6 V buck</td><td>AP64501SP-13 (4.7 µH inductor)</td><td>12.83–16.8 V</td><td>5 A</td><td>goBILDA servo (2.5 A stall)</td></tr>
+<tr><td>5 V buck</td><td>LM5164DDAT</td><td>Battery</td><td>1 A</td><td>Sensors and protection circuits (tens of mA)</td></tr>
+<tr><td>3.3 V buck</td><td>LM5164DDAT</td><td>Battery</td><td>1 A</td><td>Sensors and protection circuits (tens of mA)</td></tr>
+<tr><td>24 V boost</td><td>TPS55340RTER</td><td>12.83–16.8 V</td><td>2.18 A</td><td>DVL (1.04 A transient, 25 W peak, 3 W average)</td></tr>
+<tr><td>19 V boost</td><td>TI LM5122</td><td>12.83–16.8 V</td><td>6 A (114 W)</td><td>Jetson Orin Nano (2.37 A)</td></tr>
+</tbody>
+</table></div>
+<div class="figs">
+<figure><a href="/assets/images/docs/electrical/s085-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s085-0.jpg" width="1600" height="607" alt="14 V buck-boost converter" loading="lazy" decoding="async"></a><figcaption>14 V buck-boost converter.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s086-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s086-0.jpg" width="1600" height="679" alt="6 V buck converter" loading="lazy" decoding="async"></a><figcaption>6 V buck converter.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s087-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s087-0.jpg" width="1263" height="594" alt="5 V buck converter" loading="lazy" decoding="async"></a><figcaption>5 V buck converter.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s087-1.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s087-1.jpg" width="1263" height="615" alt="3.3 V buck converter" loading="lazy" decoding="async"></a><figcaption>3.3 V buck converter.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s088-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s088-0.jpg" width="1600" height="883" alt="24 V DVL boost converter" loading="lazy" decoding="async"></a><figcaption>24 V DVL boost converter.</figcaption></figure>
+<figure><a href="/assets/images/docs/electrical/s089-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s089-0.jpg" width="1600" height="501" alt="19 V Jetson boost converter" loading="lazy" decoding="async"></a><figcaption>19 V Jetson boost converter.</figcaption></figure>
+</div>
+<p class="note">Open questions at PDR: confirm motor startup current and margin on the 6 V rail, confirm load on the 3.3 V and 5 V rails, the DVL’s peak/startup current and thermal margin, and a full schematic review of the 19 V converter before layout.</p>
+
+<h2>Thermal management</h2>
+<h3>What gets hot</h3>
+<div class="cols">
+<div><h4>Measured or expected</h4><ul>
+<li>MOSFETs: above 100 °C within 5–10 minutes at 21 A</li>
+<li>Shunt resistors: about 1 W at 21 A, heating nearby copper</li>
+<li>Voltage regulators: 50–80 °C while switching</li>
+<li>Jetson Orin Nano: 80–85 °C under heavy load</li>
+</ul></div>
+<div><h4>Design limits</h4><ul>
+<li>Operating conditions: max 16.8 V and 30 A; expected 10–15 A</li>
+<li>MOSFETs: about 50–75 °C at 10 A</li>
+<li>Shunts: about 0.2 W at 10 A</li>
+<li>Avoid localized heat buildup</li>
+<li>Verify with a 90-minute continuous-load test</li>
+</ul></div>
+</div>
+<h3>Cooling decision matrix</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Criteria</th><th>Weight</th><th>Heatsink and fans</th><th>Hull wall conduction</th><th>Copper pours</th><th>Heat battery</th><th>Heat pipes / vapor chambers</th></tr></thead>
+<tbody>
+<tr><td>Thermal performance</td><td>30%</td><td>10</td><td>25</td><td>15</td><td>20</td><td>25</td></tr>
+<tr><td>Reliability / environmental risk</td><td>25%</td><td>10</td><td>20</td><td>25</td><td>15</td><td>20</td></tr>
+<tr><td>Space and weight</td><td>20%</td><td>14</td><td>18</td><td>20</td><td>5</td><td>18</td></tr>
+<tr><td>Cost</td><td>15%</td><td>10</td><td>14</td><td>5</td><td>10</td><td>5</td></tr>
+<tr><td>Assembly</td><td>10%</td><td>10</td><td>8</td><td>5</td><td>7</td><td>4</td></tr>
+<tr><td><strong>Total</strong></td><td>100%</td><td>54%</td><td><strong>85%</strong></td><td>70%</td><td>57%</td><td>72%</td></tr>
+</tbody>
+</table></div>
+<div class="cols">
+<div><ul>
+<li><strong>Heat sinks:</strong> the hull walls and end caps. Their effectiveness depends on water temperature and on how much wall area touches the components.</li>
+<li><strong>Fans:</strong> mounted on top of hot components (Jetson, MOSFETs, regulators), blowing toward a heat sink rather than just circulating air.</li>
+<li><strong>Mounting stack:</strong> component, thermal pad, aluminum bracket, thermal pad, hull wall.</li>
+</ul></div>
+<figure class="narrow"><a href="/assets/images/docs/electrical/s092-0.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/s092-0.jpg" width="714" height="477" alt="Exploded thermal pad and bracket stack" loading="lazy" decoding="async"></a><figcaption>Thermal mounting stack.</figcaption></figure>
+</div>
+
+<h2>PCB fabrication</h2>
+<div class="table-scroll"><table>
+<thead><tr><th></th><th>OSH Park</th><th>TAMU FEDC</th><th>AdvancedPCB</th></tr></thead>
+<tbody>
+<tr><td>Location</td><td>USA</td><td>College Station, TX</td><td>USA</td></tr>
+<tr><td>Layers</td><td>2, 4 or 6</td><td>Mostly 1–2</td><td>Multilayer</td></tr>
+<tr><td>Cost</td><td>$10/in² for 3 boards (4-layer)</td><td>Depends on project</td><td>Quote-based</td></tr>
+<tr><td>Quality</td><td>Professional</td><td>Best for basic prototypes</td><td>Professional</td></tr>
+<tr><td>Best for</td><td>Final PCB prototypes</td><td>Early testing</td><td>Complex designs</td></tr>
+</tbody>
+</table></div>
+<p><strong>Recommendation: OSH Park.</strong> Professional multilayer boards at prototype prices, consistent specs, and US manufacturing avoids import and tariff complications. FEDC is handier for simple early prototypes, and AdvancedPCB is a good fallback for complex designs.</p>
+<h3>OSH Park 4-layer rules</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Rule</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Minimum trace width / spacing</td><td>5 mil / 5 mil (0.127 mm)</td></tr>
+<tr><td>Minimum drill size</td><td>10 mil (0.254 mm)</td></tr>
+<tr><td>Minimum annular ring</td><td>4 mil (0.102 mm)</td></tr>
+<tr><td>Copper to board edge</td><td>15 mil (0.381 mm)</td></tr>
+<tr><td>Drill to internal copper</td><td>10 mil (0.254 mm)</td></tr>
+<tr><td>Board thickness</td><td>1.6 mm nominal</td></tr>
+<tr><td>Copper weight</td><td>1 oz outer, ½ oz inner</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Run DRC with OSH Park’s 4-layer limits before exporting.</li>
+<li>No blind vias, buried vias, or filled/plated via-in-pad.</li>
+<li>Include all four copper layers, soldermask, silkscreen, drill files and a clear board outline.</li>
+<li>Export inner planes as positive-polarity Gerbers (drawn areas are copper).</li>
+</ul>
+
+<h2>Risks</h2>
+<div class="cols">
+<figure><a href="/assets/images/docs/electrical/r055.jpg" target="_blank" rel="noopener" aria-label="Open full-size image"><img src="/assets/images/docs/electrical/r055.jpg" width="1296" height="1086" alt="Electrical risk matrix" loading="lazy" decoding="async"></a><figcaption>Electrical risks.</figcaption></figure>
+<div><ul>
+<li>A: Water leaks into the hull</li>
+<li>B: Overheating inside the sealed hull</li>
+<li>C: Battery over-discharge or damage</li>
+<li>D: Short circuit or overcurrent (blown fuse)</li>
+<li>E: Loose connectors or damaged wires</li>
+<li>F: PCB design errors (footprints, pinouts)</li>
+</ul></div>
+</div>
+
+<h2>Contributors</h2>
+<p class="credits">Aryana Wehmeyer, Shriya Mohan, Riley Atkins, Beatrice Roh, Sabira Turlybayeva, Nada Sidahmed, Sydney Dangho, Aanya Chokshi, Prajna Parajuli, Shreya Sreekant, Ashley Jun, Madelynn Johnson, Meghana Arun, Sabrina Jiang, Fatima Turlybayeva, Riya Shah, Jennie Nguyen</p>
+
+<p class="updated">Last updated: <time datetime="2026-11">November 2026</time>, after the Preliminary Design Review</p>
+
+<!-- ======================= END EDITABLE SECTION ======================= -->
+</article>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>More documentation</h2>
+<div class="doc-other"><a href="/docs/systems/" style="--c:#073f47">Systems Engineering</a><a href="/docs/mechanical/" style="--c:#7a2430">Mechanical</a><a href="/docs/programming/" style="--c:#5ec8d0">Programming</a><a href="/docs/business/" style="--c:#c4687a">Business</a></div>
+</div>
+</section>
+</main>
+
+<footer><svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V32C240 2 480 4 720 28S1200 56 1440 18V60Z" fill="#500000"/></svg><div class="wrap">
+<div class="g">
+<div><h3>WIRED AUV</h3><p>Women in Robotics, Engineering &amp; Development<br>Texas A&amp;M University, College Station, TX</p><p><a href="mailto:reaf.tamu@gmail.com">reaf.tamu@gmail.com</a></p></div>
+<div><h3>Explore</h3><p><a href="/vehicles/">Vehicles</a><br><a href="/team/">Meet the team</a><br><a href="/achievements/">Achievements</a><br><a href="/sponsors/">Sponsors</a></p></div>
+<div><h3>Follow</h3><p><a href="https://www.instagram.com/wired.auv/" target="_blank" rel="noreferrer">Instagram</a><br><a href="https://www.facebook.com/WEREAFTAMU/" target="_blank" rel="noreferrer">Facebook</a><br><a href="https://robosub.org/" target="_blank" rel="noreferrer">RoboSub</a></p></div>
+</div>
+<div class="legal">© 2026 TAMU WIRED AUV. Formerly REAF / WE REAF.</div>
+</div></footer>
+
+<script>
+(function(){
+var t=document.querySelector('.tg'),n=document.getElementById('nv');
+t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu')});
+var dd=document.querySelector('.dd'),db=dd.querySelector('.dd-btn');
+function setDD(o){dd.classList.toggle('open',o);db.setAttribute('aria-expanded',o)}
+db.addEventListener('click',function(e){e.stopPropagation();setDD(!dd.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!dd.contains(e.target))setDD(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){setDD(false);db.focus()}});
+document.querySelectorAll('.bubbles i').forEach(function(b){b.addEventListener('pointerenter',function(){b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},900)})});
+})();
+(function(){
+var layer=document.getElementById('fishes');
+if(!layer||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var cfg=[{w:54,a:'#5ec8d0',b:'#7a2430'},{w:40,a:'#ffc9d3',b:'#5ec8d0'},{w:34,a:'#7a2430',b:'#ffc9d3'},{w:58,a:'#9fe3e8',b:'#500000'},{w:30,a:'#ffb3c1',b:'#0f7c88'},{w:46,a:'#5ec8d0',b:'#ffc9d3'},{w:36,a:'#c4687a',b:'#9fe3e8'}];
+var W=innerWidth,H=innerHeight,mx=-999,my=-999;
+function rY(){return 70+Math.random()*Math.max(100,H-170)}
+var F=cfg.map(function(c,i){
+  var el=document.createElement('div');el.className='fish';
+  el.style.setProperty('--w',c.w+'px');el.style.setProperty('--f1',c.a);el.style.setProperty('--f2',c.b);
+  el.innerHTML='<svg viewBox="0 0 64 40" aria-hidden="true"><use href="#fish"/></svg>';
+  layer.appendChild(el);
+  return {el:el,w:c.w,x:Math.random()*W,by:rY(),dir:i%2?1:-1,sp:.35+Math.random()*.5,ph:Math.random()*6,fr:.6+Math.random()*.8,am:10+Math.random()*18,fx:0,fy:0,dash:0,face:i%2?-1:1,y:0};
+});
+addEventListener('resize',function(){W=innerWidth;H=innerHeight});
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerup',function(e){if(e.pointerType==='touch'){mx=-999;my=-999}});
+function burst(x,y){
+  for(var i=0;i<3;i++){var h=document.createElement('span');h.className='heart';h.textContent='\u2665';h.style.left=(x+(Math.random()*30-15))+'px';h.style.top=y+'px';h.style.setProperty('--hx',(Math.random()*40-20)+'px');layer.appendChild(h);setTimeout(function(n){return function(){n.remove()}}(h),1500)}
+  for(var j=0;j<4;j++){var b=document.createElement('span');b.className='pop-b';var s=6+Math.random()*10;b.style.width=b.style.height=s+'px';b.style.left=(x+(Math.random()*40-20))+'px';b.style.top=(y-6)+'px';b.style.setProperty('--hx',(Math.random()*30-15)+'px');layer.appendChild(b);setTimeout(function(n){return function(){n.remove()}}(b),1300)}
+}
+addEventListener('pointerdown',function(e){
+  F.forEach(function(f){
+    var cx=f.x+f.w/2,cy=f.y+f.w*.31;
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<f.w*.8+14){
+      f.el.classList.remove('boop');void f.el.offsetWidth;f.el.classList.add('boop');
+      burst(cx,cy);f.dash=5;
+    }
+  });
+});
+function tick(t){
+  if(!document.hidden){
+    F.forEach(function(f){
+      var y=f.by+Math.sin(t/1000*f.fr+f.ph)*f.am;
+      var dx=(f.x+f.w/2)-mx,dy=(y+f.w*.31)-my,d=Math.hypot(dx,dy);
+      if(d<170){var k=(170-d)/170*1.5;f.fx+=dx/(d||1)*k;f.fy+=dy/(d||1)*k*.6}
+      f.fx*=.94;f.fy*=.94;f.dash*=.95;
+      var mv=f.dir*(f.sp+f.dash)+f.fx;
+      f.x+=mv;f.by=Math.max(50,Math.min(H-70,f.by+f.fy));
+      if(Math.abs(mv)>.2)f.face=mv>0?-1:1;
+      if(f.x>W+90){f.x=-f.w-70;f.by=rY()}else if(f.x<-f.w-90){f.x=W+70;f.by=rY()}
+      f.y=y;
+      f.el.style.transform='translate('+f.x+'px,'+y+'px) scaleX('+f.face+')';
+    });
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+
+(function(){
+var doc=document.querySelector('.doc'),toc=document.getElementById('toc');
+if(!doc||!toc)return;
+var used={};
+doc.querySelectorAll('h2').forEach(function(h){
+  if(!h.id){var s=h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';var id=s,i=2;while(used[id]||document.getElementById(id))id=s+'-'+i++;h.id=id}
+  used[h.id]=1;
+  var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;toc.appendChild(a);
+});
+if(!toc.querySelector('a'))toc.parentNode.hidden=true;
+})();
+</script>
+</body>
+</html>

@@ -886,3 +886,40 @@ textarea {
     flex-direction: column;
   }
 }
+
+/* Technical Documentation dropdown */
+.nav-dd { position: relative; }
+.nav-dd-btn {
+  color: rgba(255, 255, 255, 0.82);
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-dd-btn:hover,
+.nav-dd.open .nav-dd-btn { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.nav-dd-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  margin-top: 6px;
+  padding: 6px;
+  background: var(--navy-2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  z-index: 60;
+}
+.nav-dd.open .nav-dd-menu { display: block; }
+@media (hover: hover) and (min-width: 981px) { .nav-dd:hover .nav-dd-menu { display: block; } }
+.nav .nav-dd-menu a { display: block; padding: 9px 12px; border-radius: 10px; }
+@media (max-width: 980px) {
+  .nav-dd-btn { width: 100%; text-align: left; }
+  .nav-dd-menu { position: static; box-shadow: none; border: 0; border-left: 2px solid var(--teal); border-radius: 0; margin: 0 0 0 12px; background: none; }
+}

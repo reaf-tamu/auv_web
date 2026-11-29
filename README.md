@@ -31,3 +31,16 @@ Pages and photos were copied from the live Wix site (home, join, FAQ, team, vehi
 
 Interest form: https://forms.gle/WBBvUqD1bYdxJKo56  
 Team email: reaf.tamu@gmail.com
+
+## Technical Documentation pages
+
+The nav has a **Technical Documentation** menu with one page per subteam:
+
+- `public/docs/mechanical/index.html`
+- `public/docs/electrical/index.html`
+- `public/docs/programming/index.html`
+- `public/docs/business/index.html`
+
+To edit one, open the file and change only what sits between the `EDITABLE SECTION` and `END EDITABLE SECTION` comments. The comment at the top of that block lists copy-paste building blocks (sections, notes, images, tables, code, file links). Every `<h2>` shows up automatically in the "On this page" menu.
+
+The old Join and FAQ pages were removed. `public/_redirects` sends `/join/` to the home page's join section and `/faq/` to the home page.
