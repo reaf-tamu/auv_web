@@ -1,0 +1,2 @@
+# Source decks are too large for Workers static assets (25 MiB per file limit).
+assets/Documenation/*.pptx

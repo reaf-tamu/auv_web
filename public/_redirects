@@ -1,0 +1,7 @@
+# Join and FAQ pages were removed; send old links to the home page.
+/join /#join 301
+/join/ /#join 301
+/faq / 301
+/faq/ / 301
+/docs /docs/systems/ 302
+/docs/ /docs/systems/ 302

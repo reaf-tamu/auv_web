@@ -4,8 +4,6 @@ const NAV = [
   { href: "/team/", label: "Team" },
   { href: "/gallery/", label: "Gallery" },
   { href: "/achievements/", label: "Achievements" },
-  { href: "/join/", label: "Join" },
-  { href: "/faq/", label: "FAQ" },
   { href: "/sponsors/", label: "Sponsors" },
   { href: "/contact/", label: "Contact" },
 ];
@@ -63,8 +61,8 @@ function footerHtml() {
           <h3>Explore</h3>
           <p><a href="/vehicles/">Vehicles</a><br>
           <a href="/team/">Meet the team</a><br>
-          <a href="/join/">Join the team</a><br>
-          <a href="/faq/">FAQ</a></p>
+          <a href="/achievements/">Achievements</a><br>
+          <a href="/sponsors/">Sponsors</a></p>
         </div>
         <div>
           <h3>Follow</h3>
@@ -95,6 +93,25 @@ document.addEventListener("DOMContentLoaded", () => {
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  const dd = document.querySelector(".nav-dd");
+  if (dd) {
+    const btn = dd.querySelector(".nav-dd-btn");
+    const setDD = (open) => {
+      dd.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setDD(!dd.classList.contains("open"));
+    });
+    document.addEventListener("click", (event) => {
+      if (!dd.contains(event.target)) setDD(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setDD(false);
     });
   }
 
