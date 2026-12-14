@@ -9,3 +9,6 @@ __pycache__/
 
 # Source slide decks (too big for GitHub and Cloudflare)
 public/assets/Documenation/*.pptx
+
+# Editor settings
+.vscode/

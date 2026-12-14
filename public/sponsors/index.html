@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Sponsors | WIRED AUV</title>
-<meta name="description" content="Thank you to the companies that support WIRED AUV at Texas A&amp;M. Sponsorship keeps batteries charged, hulls watertight, and students at competition.">
+<meta name="description" content="Thank you to the companies that support WIRED AUV at Texas A&amp;M. See our sponsors, where the money goes, and how to become a sponsor.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/assets/images/logo.svg">
+<link rel="icon" type="image/png" href="/assets/images/favicon.png"><link rel="apple-touch-icon" href="/assets/images/logo-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -88,6 +88,65 @@ nav a[aria-current]{color:var(--mar);background:var(--sky);font-weight:700}
 .sponsor img{max-height:100%;width:auto;object-fit:contain}
 @media (max-width:900px){.sponsors{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.sponsors{grid-template-columns:1fr 1fr;gap:16px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line);flex:none}
+
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:46px;align-items:start}
+@media (max-width:860px){.vg{grid-template-columns:1fr}}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.facts li{background:#fff;border-radius:22px;padding:20px 24px;box-shadow:0 8px 24px rgba(7,63,71,.1),inset 0 0 0 1px var(--line)}
+.facts b{display:block;font:600 2rem/1.1 var(--d);color:var(--mar);margin-bottom:4px}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(7,63,71,.1),inset 0 0 0 1px var(--line)}
+.card>h3{background:var(--mar);color:#fff;padding:18px 24px;font-size:1.35rem}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th,td{padding:12px 20px;text-align:left}
+thead th{background:var(--sky);color:var(--navy);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+td{border-top:1px solid var(--line)}
+.money td:nth-child(2){font-weight:700;color:var(--mar);white-space:nowrap}
+.money td:nth-child(3){color:var(--muted)}
+.money tfoot td{font-weight:700;color:var(--mar);border-top:2px solid var(--mar)}
+
+.tw{overflow-x:auto;margin-top:46px}
+.tiers{min-width:720px}
+.tiers thead th{background:var(--mar);color:#fff;text-align:center;padding:22px 14px;vertical-align:bottom;text-transform:none;letter-spacing:0;font-size:1rem}
+.tiers thead th:first-child{text-align:left;font:600 1.15rem var(--d)}
+.tiers thead th small{display:block;font:500 .82rem var(--b);opacity:.85;margin-top:2px}
+.tiers .dot{display:block;margin:0 auto 10px;box-shadow:0 0 0 2px var(--mar),0 0 0 3px rgba(255,255,255,.6)}
+.tiers .n{display:block;font:600 1.15rem var(--d)}
+.tiers .p{display:block;font-size:.85rem;font-weight:500;opacity:.88;margin-top:2px}
+.tiers td{text-align:center;padding:16px 14px}
+.tiers td:first-child{text-align:left;padding-left:20px;width:36%}
+.tiers tbody tr:nth-child(even) td{background:#fbfefe}
+.chk{width:26px;height:26px;vertical-align:middle}
+.dash{color:#c9b8b8;font-size:1.2rem}
+.fine{margin-top:16px;font-size:.9rem;color:var(--muted)}
+
+.hw{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:46px;align-items:start}
+@media (max-width:860px){.hw{grid-template-columns:1fr}}
+.steps{display:grid;gap:16px}
+.step{display:flex;gap:18px;background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 8px 24px rgba(7,63,71,.1),inset 0 0 0 1px var(--line)}
+.step .n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font:600 1.15rem var(--d)}
+.step h3{font-size:1.35rem;margin-bottom:4px}
+.step p{color:var(--muted)}
+.hw .cta{padding:40px 36px}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+@media (max-width:860px){.gifts{grid-template-columns:1fr}}
+.gift{background:#fff;border-radius:22px;padding:26px 26px 28px;box-shadow:0 8px 24px rgba(7,63,71,.1),inset 0 0 0 1px var(--line);transition:transform .25s}
+.gift:nth-child(odd){transform:rotate(-.8deg)}.gift:nth-child(even){transform:rotate(.8deg)}
+.gift:hover{transform:translateY(-4px)}
+.gift .n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sky);color:var(--navy);font:600 1.15rem var(--d);margin-bottom:14px}
+.gift h3{font-size:1.45rem;margin-bottom:6px}
+.gift p{color:var(--muted)}
+.gm{margin-top:32px}
+.step .sub{margin-top:10px;font-size:.95rem}
+.qh{font:600 1.15rem var(--d);color:var(--mar);margin:0 0 12px}
+.facts+.qh{margin-top:26px}
+.facts cite{display:block;margin-top:6px;font-size:.88rem;font-style:normal;color:var(--blue);font-weight:700}
+.step address{font-style:normal;margin-top:10px;color:var(--ink);line-height:1.5}
+.contacts{display:grid;gap:16px;margin:24px 0 0}
+.contacts dt{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.contacts dd{margin:2px 0 0;font-weight:600}
+.contacts a{color:#fff}
 
 .cta{background:linear-gradient(140deg,#073f47,#1aa0ad 70%,#5ec8d0);border-radius:32px;padding:56px 48px;color:#fff;box-shadow:0 20px 50px rgba(7,63,71,.25)}
 .cta h2{color:#fff}.cta .intro{color:rgba(255,255,255,.88)}
@@ -120,7 +179,7 @@ footer h3{color:#fff;margin-bottom:10px}footer a{color:#fff}footer p{margin-bott
 <i style="--s:14px;--x:5%;--t:19s;--dl:0s"></i><i style="--s:8px;--x:13%;--t:15s;--dl:4s;--dx:-30px"></i><i style="--s:26px;--x:22%;--t:25s;--dl:9s"></i><i style="--s:10px;--x:34%;--t:17s;--dl:2s;--dx:40px"></i><i style="--s:18px;--x:47%;--t:21s;--dl:7s;--dx:-20px"></i><i style="--s:7px;--x:58%;--t:14s;--dl:11s"></i><i style="--s:30px;--x:70%;--t:27s;--dl:3s;--dx:30px"></i><i style="--s:11px;--x:81%;--t:18s;--dl:8s"></i><i style="--s:16px;--x:90%;--t:22s;--dl:1s;--dx:-40px"></i><i style="--s:22px;--x:64%;--t:23s;--dl:15s;--dx:-30px"></i>
 </div>
 <header><div class="wrap">
-<a class="brand" href="/"><img src="/assets/images/logo.svg" alt="" width="42" height="42"><span>WIRED AUV<small>Texas A&amp;M</small></span></a>
+<a class="brand" href="/"><img src="/assets/images/logo-192.png" alt="" width="42" height="42"><span>WIRED AUV<small>Texas A&amp;M</small></span></a>
 <button class="tg" type="button" aria-expanded="false" aria-controls="nv" aria-label="Open menu">☰</button>
 <nav id="nv" aria-label="Main">
 <a href="/">Home</a><a href="/vehicles/">Vehicles</a><a href="/team/">Team</a><a href="/gallery/">Gallery</a><a href="/achievements/">Achievements</a>
@@ -144,16 +203,16 @@ footer h3{color:#fff;margin-bottom:10px}footer a{color:#fff}footer p{margin-bott
 <div>
 <span class="eyebrow">WIRED AUV</span>
 <h1>Our sponsors.</h1>
-<p class="lede">Sponsorship keeps batteries charged, hulls watertight, and students at competition. Thank you to every company that helps us build a new vehicle each year.</p>
-<div class="act"><a class="btn b1" href="/contact/">Become a sponsor</a><a class="btn b2" href="#sponsors">See our sponsors</a></div>
+<p class="lede">These companies, funds, and campus partners make our season possible. Thank you for helping us design, build, and compete.</p>
+<div class="act"><a class="btn b1" href="#how">Become a sponsor</a><a class="btn b2" href="#tiers">View sponsorship tiers</a></div>
 </div>
-<div class="arch"><div class="photo"><img src="/assets/images/about-team.jpg" width="900" height="1125" alt="The WIRED AUV team" fetchpriority="high"></div><div class="orb a"></div><div class="orb b"></div><p class="say">Thank you!</p></div>
+<div class="arch"><div class="photo"><img src="/assets/images/2025-26/sponsors-hero.jpg" width="900" height="1125" alt="A diver guiding Swim Shady II in the RoboSub competition pool" fetchpriority="high"></div><div class="orb a"></div><div class="orb b"></div><p class="say">Thank you!</p></div>
 </div>
 </section>
 
 <section class="alt" id="sponsors">
 <div class="wrap">
-<h2>The companies behind our robots.</h2>
+<h2>Thank you to our sponsors.</h2>
 <p class="intro">Click a logo to visit their site.</p>
 <div class="sponsors">
 <a class="sponsor" href="https://www.williams.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-williams.jpg" loading="lazy" alt="Williams" onerror="this.replaceWith(this.alt)"></a>
@@ -163,21 +222,118 @@ footer h3{color:#fff;margin-bottom:10px}footer a{color:#fff}footer p{margin-bott
 <a class="sponsor" href="https://www.lockheedmartin.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-lockheed-martin.png" loading="lazy" alt="Lockheed Martin" onerror="this.replaceWith(this.alt)"></a>
 <a class="sponsor" href="https://www.conocophillips.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-conocophillips.png" loading="lazy" alt="ConocoPhillips" onerror="this.replaceWith(this.alt)"></a>
 <a class="sponsor" href="https://www.marathonpetroleum.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-marathon-petroleum.png" loading="lazy" alt="Marathon Petroleum" onerror="this.replaceWith(this.alt)"></a>
-<a class="sponsor" href="https://www.tcenergy.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-tc-energy.png" loading="lazy" alt="TC Energy" onerror="this.replaceWith(this.alt)"></a>
+<a class="sponsor" href="https://www.tcenergy.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-trp.png" loading="lazy" alt="TC Energy" onerror="this.replaceWith(this.alt)"></a>
 <a class="sponsor" href="https://www.tek.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-tektronix.png" loading="lazy" alt="Tektronix" onerror="this.replaceWith(this.alt)"></a>
-<a class="sponsor" href="https://www.blueforgealliance.org/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-blue-forge-alliance.png" loading="lazy" alt="Blue Forge Alliance" onerror="this.replaceWith(this.alt)"></a>
+<a class="sponsor" href="https://www.blueforgealliance.us/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-blue-forge-alliance.png" loading="lazy" alt="Blue Forge Alliance" onerror="this.replaceWith(this.alt)"></a>
 <a class="sponsor" href="https://www.gm.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-gm.png" loading="lazy" alt="GM" onerror="this.replaceWith(this.alt)"></a>
 <a class="sponsor" href="https://www.mouser.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-mouser.png" loading="lazy" alt="Mouser Electronics" onerror="this.replaceWith(this.alt)"></a>
+<a class="sponsor" href="https://engineering.tamu.edu/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-tamu-coe.png" loading="lazy" alt="Texas A&amp;M College of Engineering" onerror="this.replaceWith(this.alt)"></a>
+<a class="sponsor" href="https://www.caterpillar.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-caterpillar.png" loading="lazy" alt="Caterpillar" onerror="this.replaceWith(this.alt)"></a>
+<a class="sponsor" href="https://www.zachrycorp.com/" target="_blank" rel="noreferrer"><img src="/assets/images/sponsor-zachry.png" loading="lazy" alt="Zachry Corporation" onerror="this.replaceWith(this.alt)"></a>
 </div>
 </div>
 </section>
 
-<section>
+<section id="gift">
 <div class="wrap">
+<span class="eyebrow">Where your gift goes</span>
+<h2>Every dollar ends up in the water.</h2>
+<p class="intro">Our team runs on sponsor support, and every dollar traces back to something the vehicle has to do at competition.</p>
+<div class="gifts">
+<div class="gift"><span class="n">1</span><h3>Build a better vehicle</h3><p>Sensors that track position and spot obstacles, PCBs and fail-safes that power it, and a watertight hull that keeps it all dry.</p></div>
+<div class="gift"><span class="n">2</span><h3>Get us to competition</h3><p>Air travel, hotels, and food so the whole team can take the vehicle to RoboSub and compete.</p></div>
+<div class="gift"><span class="n">3</span><h3>Reach the next engineers</h3><p>Learning kits and STEM outreach that bring new students, many of them freshmen, into robotics.</p></div>
+</div>
+<div class="card money gm">
+<h3>Where does your money go?</h3>
+<table>
+<thead><tr><th>Expense</th><th>Amount</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Sensors</td><td>$12,300</td><td>DVL, pinger, camera, etc.</td></tr>
+<tr><td>Travel and hotel</td><td>$10,000</td><td>Air travel, food, board, etc.</td></tr>
+<tr><td>Electrical</td><td>$7,000</td><td>Thrusters, PCBs, LiPos, etc.</td></tr>
+<tr><td>Structural</td><td>$6,500</td><td>Hull, chassis, aluminum, etc.</td></tr>
+<tr><td>Burden and capital</td><td>$2,300</td><td>Filament, wires, screws, etc.</td></tr>
+<tr><td>Miscellaneous</td><td>$500</td><td>Learning kits, outreach, etc.</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>$38,600</td><td>Your contribution funds the vehicle, its sensors, and our trip to compete.</td></tr></tfoot>
+</table>
+</div>
+</div>
+</section>
+
+<section class="alt" id="value">
+<div class="wrap">
+<span class="eyebrow">RoboSub is the future workforce</span>
+<h2>The value of sponsorship.</h2>
+<p class="intro">Nearly two-thirds of our members are freshmen and sophomores, so sponsors meet students early and can follow them through graduation.</p>
+<div class="vg">
+<div>
+<p class="qh">Students who participate in RoboSub:</p>
+<ul class="facts">
+<li><b>About 50%</b>go on to careers with the Navy, other government agencies, and private-sector companies in the field.<cite>Navy Program Officer</cite></li>
+<li>“Are raised not just to learn, but to provide to the workforce.”<cite>RoboSub Directors</cite></li>
+</ul>
+</div>
+<div>
+<p class="qh">Our students:</p>
+<ul class="facts">
+<li><b>About 75%</b>accept internships with team sponsors.<cite>Program Director</cite></li>
+<li><b>5+ years</b>of sustainable relationships between Texas A&amp;M and each sponsor.<cite>Sponsor Coordinator</cite></li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="tiers">
+<div class="wrap">
+<span class="eyebrow">Giving levels</span>
+<h2>Sponsorship tiers.</h2>
+<p class="intro">Four tiers start at $100. Every tier gets website recognition and an industry meeting keynote, and each step up adds more visibility for your company. We welcome in-kind donations too: materials, components, tools, and more.</p>
+<div class="card tw">
+<table class="tiers">
+<thead><tr>
+<th scope="col">Sponsorship benefits<small>Given annually</small></th>
+<th scope="col"><span class="dot" style="--c:#c9874a"></span><span class="n">Bronze</span><span class="p">$100–$499</span></th>
+<th scope="col"><span class="dot" style="--c:#c7ccd1"></span><span class="n">Silver</span><span class="p">$500–$999</span></th>
+<th scope="col"><span class="dot" style="--c:#e8b93a"></span><span class="n">Gold</span><span class="p">$1,000–$2,999</span></th>
+<th scope="col"><span class="dot" style="--c:#e6e2dc"></span><span class="n">Platinum</span><span class="p">$3,000+</span></th>
+</tr></thead>
+<tbody>
+<tr><td>Logo and link on website, annually</td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td></tr>
+<tr><td>Industry meeting keynote</td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td></tr>
+<tr><td>Spotlight Sponsor logo and description in biannual newsletter</td><td><span class="dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td></tr>
+<tr><td>Logo on merchandise</td><td><span class="dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td></tr>
+<tr><td>Logo on promotional material and robots/vehicles</td><td><span class="dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><span class="dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td></tr>
+<tr><td>Mention and exclusive video feature produced for sponsor</td><td><span class="dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><span class="dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><span class="dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="#0f7c88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="sr-only">Included</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="alt" id="how">
+<div class="wrap">
+<span class="eyebrow">Get involved</span>
+<h2>How to sponsor.</h2>
+<p class="intro">Three steps, and a student officer takes it from there.</p>
+<div class="hw">
+<div class="steps">
+<div class="step"><span class="n">1</span><div><h3>Email us</h3><p>Send your name, company, a PNG of your logo, and the tier you’d like to join to <a href="mailto:reaf.tamu@gmail.com">reaf.tamu@gmail.com</a>.</p></div></div>
+<div class="step"><span class="n">2</span><div><h3>We follow up</h3><p>A student officer replies with next steps and anything else you need.</p></div></div>
+<div class="step"><span class="n">3</span><div><h3>Send your gift</h3><p>Make checks payable to <b>Women in Robotics, Engineering, and Development</b> with <b>RoboSub AUV</b> on the memo line.</p><address>Mail Slot 1071<br>125 Koldus Student Services Building<br>TAMU 1236<br>College Station, TX 77843-1236</address><p class="sub">Giving equipment, components, tools, air mileage, or other materials? Email our President at <a href="mailto:nisha_murali@tamu.edu">nisha_murali@tamu.edu</a> and we’ll coordinate shipping.</p></div></div>
+</div>
 <div class="cta">
-<h2>Want to support the team?</h2>
-<p class="intro">Your support helps students learn hands-on engineering and take a brand-new vehicle to competition every year. Reach out and we’ll share how you can get involved.</p>
-<div class="act"><a class="btn b1" href="/contact/">Contact us</a><a class="btn b2" href="mailto:reaf.tamu@gmail.com">reaf.tamu@gmail.com</a></div>
+<h2>Start the conversation.</h2>
+<p class="intro">Questions, or want more information on the WIRED AUV RoboSub team? We’d love to hear from you.</p>
+<dl class="contacts">
+<div><dt>Team</dt><dd>WIRED AUV<br><a href="mailto:reaf.tamu@gmail.com">reaf.tamu@gmail.com</a></dd></div>
+<div><dt>President</dt><dd>Nisha Murali<br><a href="mailto:nisha_murali@tamu.edu">nisha_murali@tamu.edu</a></dd></div>
+<div><dt>Advisor</dt><dd>Saya Susindar<br><a href="mailto:susindar@tamu.edu">susindar@tamu.edu</a></dd></div>
+</dl>
+</div>
 </div>
 </div>
 </section>
